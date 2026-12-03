@@ -36,6 +36,9 @@ public partial class HomeView : UserControl, IToolView, IEscapeHandler
         _timer.Tick += (_, _) =>
         {
             UpdateClock();
+            // Advance the playhead once here. NowWidget.Refresh must not call Tick itself: Tick raises
+            // PositionChanged synchronously, and the Home view listens to that event to refresh the widget.
+            Player.Tick();
             foreach (var widget in _widgets.Values) widget.Refresh();
         };
         Player.PropertyChanged += OnPlayerChanged;
@@ -364,6 +367,9 @@ public partial class HomeView : UserControl, IToolView, IEscapeHandler
     private void OnPlayerChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (!IsVisible) return;
+        // The Home timer refreshes these twice a second after Player.Tick. Ignore the synchronous notifications
+        // here so the visualizer widget cannot re-enter itself while the playhead is being advanced.
+        if (e.PropertyName is nameof(NowPlayingService.Position) or nameof(NowPlayingService.PositionText)) return;
         if (_widgets.TryGetValue("now", out var now)) now.OnPlayerChanged(e.PropertyName ?? "");
     }
 

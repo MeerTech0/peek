@@ -452,7 +452,6 @@ public sealed class NowWidget : HomeWidget
 
     public override void Refresh()
     {
-        Player.Tick();
         _play.Kind = Player.IsPlaying ? AppIcon.Pause : AppIcon.Play;
         _title.Text = Player.Title;
         _art.Source = Player.Art;
