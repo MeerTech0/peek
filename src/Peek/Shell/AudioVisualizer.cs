@@ -253,6 +253,10 @@ public sealed class AudioVisualizer : Grid
         solid.Freeze();
         var cap = new SolidColorBrush(ThemeService.Mix(top, Colors.White, 0.55));
         cap.Freeze();
+        var rail = new SolidColorBrush(Color.FromArgb(34, bottom.R, bottom.G, bottom.B));
+        rail.Freeze();
+        var sheen = new SolidColorBrush(Color.FromArgb(58, 255, 255, 255));
+        sheen.Freeze();
 
         var settings = App.Settings;
         foreach (var canvas in new[] { _bars, _halo })
@@ -263,6 +267,8 @@ public sealed class AudioVisualizer : Grid
             canvas.Fill = fill;
             canvas.Solid = solid;
             canvas.Cap = cap;
+            canvas.Track = rail;
+            canvas.Sheen = sheen;
             canvas.InvalidateVisual();
         }
 
@@ -288,6 +294,8 @@ internal sealed class VisualizerCanvas : FrameworkElement
     public Brush? Fill;
     public Brush? Solid;
     public Brush? Cap;
+    public Brush? Track;
+    public Brush? Sheen;
 
     private float[] _peaks = [];
     private float[] _fall = [];
@@ -338,7 +346,21 @@ internal sealed class VisualizerCanvas : FrameworkElement
             var value = level(i);
             var x = Snap(i * slot + (slot - barW) / 2);
             var barH = Snap(Math.Max(barW, value * usable));
-            dc.DrawRoundedRectangle(Halo ? Solid : Fill, null, new Rect(x - fat, h - barH - fat, barW + 2 * fat, barH + 2 * fat), radius + fat, radius + fat);
+            if (!Halo && Track is not null)
+            {
+                // A dim, full-height capsule gives the meter a subtle glass rail even in quiet passages.
+                dc.DrawRoundedRectangle(Track, null, new Rect(x, 0, barW, h), radius, radius);
+            }
+            var barY = Snap(h - barH);
+            var barRect = new Rect(x - fat, barY - fat, barW + 2 * fat, barH + 2 * fat);
+            dc.DrawRoundedRectangle(Halo ? Solid : Fill, null, barRect, radius + fat, radius + fat);
+            if (!Halo && Sheen is not null && barH > 4)
+            {
+                // A fine top glint catches the light without softening the pixel-snapped silhouette.
+                var inset = Math.Min(1.0 / ppd, barW * 0.18);
+                var glossH = Math.Max(1.0 / ppd, Math.Min(barH * 0.16, 2.4 / ppd));
+                dc.DrawRoundedRectangle(Sheen, null, new Rect(x + inset, barY + 1.0 / ppd, Math.Max(1.0 / ppd, barW - 2 * inset), glossH), glossH / 2, glossH / 2);
+            }
             if (!caps) continue;
 
             // The cap holds the loudest level, then drops back under gravity.
