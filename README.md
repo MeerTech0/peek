@@ -14,7 +14,7 @@ then gets out of your way.
 [![Windows 10 2004+](https://img.shields.io/badge/Windows-10%202004%2B%20%7C%2011-0078D4?logo=windows&logoColor=white)](#install)
 [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 
-[**Download for Windows**](https://github.com/MeerTech0/peek/releases/latest/download/Peek-Setup.msi) · [Website](https://peek.vercel.app/) · [All downloads](https://github.com/MeerTech0/peek/releases/latest) · [Privacy](docs/privacy-policy.md) · [Build from source](#build-from-source)
+[**Download for Windows**](https://github.com/MeerTech0/peek/releases/latest/download/Peek-Setup.msi) · [All downloads](https://github.com/MeerTech0/peek/releases/latest) · [Privacy](docs/privacy-policy.md) · [Build from source](#build-from-source)
 
 <br/>
 
@@ -30,7 +30,7 @@ then gets out of your way.
 - **Useful while closed.** Live music, timers, reminders and an idle view you choose (clock, weather, battery, network speed, AI limits and more), right in the pill.
 - **Alerts that don't interrupt.** Reminders, Windows notifications, downloads, Bluetooth and battery events pop out of the notch for a moment, then go away.
 - **Private by design.** No account, no analytics, no ads. Your data stays on your PC.
-- **A live icon.** Peek's eye looks around, follows your pointer and blinks — in the tray, inside the app and on the [website](https://peek.vercel.app/).
+- **A live icon.** Peek's eye looks around, follows your pointer and blinks — in the tray, inside the app and on the website.
 
 ## Tools
 
