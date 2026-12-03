@@ -72,7 +72,6 @@ public partial class NotchWindow : Window
     private readonly DispatcherTimer _leaveTimer = new() { Interval = TimeSpan.FromMilliseconds(80) };
     private readonly DispatcherTimer _guardTimer = new() { Interval = TimeSpan.FromSeconds(2) };
     private readonly Dictionary<string, FrameworkElement> _views = new();
-    private readonly Storyboard _eq = new() { RepeatBehavior = RepeatBehavior.Forever };
     private readonly BlurEffect _blur = new() { Radius = 0, KernelType = KernelType.Gaussian };
 
     private IntPtr _hwnd;
@@ -235,13 +234,11 @@ public partial class NotchWindow : Window
         SettingsService.Changed += OnSettingsChanged;
         HotkeyService.Triggered += OnHotkey;
 
-        BuildEqualizer();
         MakeRound(PeekDismiss);
         TabBar.RenderTransform = _tabRise;
         NowPlayingService.Instance.PropertyChanged += (_, _) => UpdateGlow();
         PomodoroService.Instance.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(PomodoroService.IsRunning)) UpdateGlow(); };
-        ThemeService.Changed += () => { _glowColor = null; UpdateGlow(); OnIdleChanged(); }; // idle colours are resolved once per render
-        _eqLive.Tick += (_, _) => TickEqualizer();
+        ThemeService.Changed += () => { RefreshGlow(); OnIdleChanged(); }; // idle colours are resolved once per render
         Tabs.LayoutUpdated += (_, _) =>
         {
             if (TabIndicator.Opacity < 0.5 && _expanded && _activeTool is not (SettingsId or PaletteId or BriefId or WrapId)) MoveTabIndicator(_activeTool, animate: false);
@@ -250,6 +247,7 @@ public partial class NotchWindow : Window
         BuildTabs();
         UpdateActivity();
         ApplyGeometry();
+        UpdateGlow(); // nothing has changed yet to raise an event: draw the border glow from the start
     }
 
     // ---------------------------------------------------------------- window plumbing
@@ -589,7 +587,7 @@ public partial class NotchWindow : Window
         };
         if (App.Settings.NotchShape == "Pill") _collapsedH -= 6; // the minimal pill is slimmer while closed
         _timerW = _idleW + 44;
-        _musicW = _idleW + 150;
+        _musicW = _idleW + 170;
         CollapsedLayer.Height = _collapsedH;
         if (!_expanded)
         {
@@ -1080,8 +1078,7 @@ public partial class NotchWindow : Window
             outline.Transform = EdgeTransform(depth);
             outline.Freeze();
         }
-        Shape.Data = outline;
-        if (GlassSheen.Visibility == Visibility.Visible) GlassSheen.Data = GlassGlow.Data = Shape.Data;
+        SetOutline(outline);
 
         // Content materialises out of a blur as the notch opens (and dissolves back on close).
         var reveal = Math.Clamp((p - 0.35) / 0.65, 0, 1);
@@ -1099,6 +1096,7 @@ public partial class NotchWindow : Window
         // show through and darken it), and removed when closed so the idle notch costs no effect pass.
         _openP = p;
         ApplyShapeEffect();
+        ApplyGlowOpacity();
 
         // The minimal Pill keeps its closed content quieter.
         CollapsedLayer.Opacity = Math.Clamp(1 - p * 4 - peek * 3, 0, 1) * (App.Settings.NotchShape == "Pill" ? 0.75 : 1)
@@ -1164,9 +1162,9 @@ public partial class NotchWindow : Window
     private static bool QuietMusic => App.Settings.MusicBarsOnly &&NotchActivityService.Instance.Kind == NotchActivityKind.None
         && NowPlayingService.Instance.HasSession && NowPlayingService.Instance.IsPlaying;
 
-    private const double QuietWaveW = 32; // the bars (5 × 5.5) and a gap
+    private const double QuietWaveW = 54; // the visualizer (46) and a gap
 
-    private FrameworkElement? _idleWave;
+    private AudioVisualizer? _idleWave;
 
     private void OnActivityChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -1234,10 +1232,10 @@ public partial class NotchWindow : Window
         IdlePart.Margin = new Thickness(12, 0, 13 + (quiet ? QuietWaveW : 0), 0);
         if (music || quiet)
         {
-            var np = NowPlayingService.Instance;
-            var bars = new SolidColorBrush(WaveColor(np.ArtTint));
-            bars.Freeze();
-            foreach (var bar in new[] { Bar1, Bar2, Bar3, Bar4, Bar5 }) bar.Fill = bars;
+            var tint = WaveColor(NowPlayingService.Instance.ArtTint);
+            PillViz.Tint = tint;
+            if (_idleWave is not null) _idleWave.Tint = tint;
+            if (_sideWave is not null) _sideWave.Tint = tint;
         }
         if (music)
         {
@@ -1292,7 +1290,7 @@ public partial class NotchWindow : Window
     }
 
     /// <summary>Waveform colour from the album art: the art's tint, lifted until it reads on black.</summary>
-    private Color WaveColor(Color? tint)
+    internal static Color WaveColor(Color? tint)
     {
         if (tint is not { } c) return ThemeService.CurrentAccent.Mean;
         static double Lum(Color x) => (0.299 * x.R + 0.587 * x.G + 0.114 * x.B) / 255;
@@ -2095,24 +2093,26 @@ public partial class NotchWindow : Window
 
     private readonly TranslateTransform _tabRise = new();
     private readonly DropShadowEffect _depth = new() { BlurRadius = 28, ShadowDepth = 8, Direction = 270, Color = Colors.Black, Opacity = 0 };
-    private readonly DropShadowEffect _glow = new() { BlurRadius = 26, ShadowDepth = 0, Opacity = 0.6 };
     private double _openP;          // how open the notch is, 0–1 (the spring's progress)
-    private Color? _glowColor;
-    private bool _glowBreathing;
 
     /// <summary>
-    /// The notch's one effect: while open, a soft shadow that grows with it (not on glass, it would show through);
-    /// while closed, the glow (Appearance › Glow): red on a call, accent in a focus session (both breathing slowly),
-    /// the cover's colour while music plays. Nothing at all otherwise, so the idle notch costs no effect pass.
+    /// The notch's one effect: while open, a soft shadow that grows with it (not on glass, it would show through).
+    /// The border glow is drawn on its own paths (NotchWindow.Glow.cs), so the idle notch costs no effect pass.
     /// </summary>
     private void ApplyShapeEffect()
     {
         var shadow = ThemeService.IsGlass ? 0 : _openP;
         _depth.Opacity = 0.45 * shadow;
-        Shape.Effect = shadow > 0.02 ? _depth : _glowColor is not null ? _glow : null;
+        Shape.Effect = shadow > 0.02 ? _depth : null;
     }
 
-    public void RefreshGlow() => UpdateGlow();
+    /// <summary>The silhouette, shared by the fill, the glass highlights and the glow line.</summary>
+    private void SetOutline(Geometry outline)
+    {
+        Shape.Data = outline;
+        if (GlassSheen.Visibility == Visibility.Visible) GlassSheen.Data = GlassGlow.Data = outline;
+        GlowHalo.Data = GlowLine.Data = outline;
+    }
 
     /// <summary>The device watchers only feed their alerts: run each only while its alert is on (Settings → Alerts).</summary>
     public static void ApplyDeviceWatchers()
@@ -2123,100 +2123,14 @@ public partial class NotchWindow : Window
         if (s.ScreenshotAlerts) ScreenshotWatcher.Instance.Start(); else ScreenshotWatcher.Instance.Stop();
     }
 
-    private void UpdateGlow()
-    {
-        Color? color = null;
-        var breathe = false;
-        if (App.Settings.NotchGlow)
-        {
-            if (InCall) (color, breathe) = ((ThemeService.Get("BadBrush") as SolidColorBrush)?.Color ?? Colors.Red, true);
-            else if (PomodoroService.Instance.Focusing) (color, breathe) = (ThemeService.CurrentAccent.Mean, true);
-            else if (NowPlayingService.Instance.IsPlaying && NowPlayingService.Instance.ArtTint is { } tint) color = tint;
-        }
-        if (color == _glowColor && breathe == _glowBreathing) return;
-        _glowColor = color;
-        _glowBreathing = breathe;
-        if (color is { } c) _glow.Color = c;
-        if (breathe && !Motion.Reduced)
-        {
-            var pulse = new DoubleAnimation(0.3, 0.8, TimeSpan.FromSeconds(2.2)) { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase() };
-            Timeline.SetDesiredFrameRate(pulse, 20); // a slow breath doesn't need 60 fps
-            _glow.BeginAnimation(DropShadowEffect.OpacityProperty, pulse);
-        }
-        else
-        {
-            _glow.BeginAnimation(DropShadowEffect.OpacityProperty, null);
-            _glow.Opacity = 0.6;
-        }
-        ApplyShapeEffect();
-    }
-
-    private void BuildEqualizer()
-    {
-        // Bars breathe around their centre like a voice waveform, each at its own pace.
-        var bars = new[] { Bar1, Bar2, Bar3, Bar4, Bar5 };
-        var periods = new[] { 0.46, 0.33, 0.52, 0.38, 0.6 };
-        var lows = new[] { 0.3, 0.45, 0.25, 0.4, 0.3 };
-        for (var i = 0; i < bars.Length; i++)
-        {
-            var anim = new DoubleAnimation(lows[i], 1.0, TimeSpan.FromSeconds(periods[i]))
-            {
-                AutoReverse = true,
-                RepeatBehavior = RepeatBehavior.Forever,
-                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
-            };
-            Storyboard.SetTarget(anim, bars[i]);
-            Storyboard.SetTargetProperty(anim, new PropertyPath("RenderTransform.ScaleY"));
-            _eq.Children.Add(anim);
-        }
-    }
-
     /// <summary>Only animate while visible, so the idle app does not keep WPF rendering at 60 fps.</summary>
     private void SetEqualizer(bool on)
     {
+        // A side tab has its own copy of the meter; keep it alive on a vertical edge even while the top pill is open.
+        if (_sideWave is not null) _sideWave.Active = Vertical && PillShown && (NotchActivityService.Instance.Kind == NotchActivityKind.Music || QuietMusic);
         if (on == _eqRunning) return;
         _eqRunning = on;
-        _eqLive.Stop();
-        if (!on)
-        {
-            _eq.Stop(this);
-            return;
-        }
-        if (Motion.Reduced) return; // animations off: the bars stand still
-        if (App.Settings.ReactivePill && !BatterySaver() && VolumeService.Instance.Peak() is not null) _eqLive.Start();
-        else _eq.Begin(this, true);
-    }
-
-    // Live bars: the speakers' peak level ~30 times a second, each bar at its own phase so they don't move as one.
-    private readonly DispatcherTimer _eqLive = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
-    private readonly double[] _eqLevels = new double[5];
-    private System.Windows.Shapes.Rectangle[]? _bars;
-
-    private void TickEqualizer()
-    {
-        var bars = _bars ??= [Bar1, Bar2, Bar3, Bar4, Bar5];
-        var peak = Math.Sqrt(VolumeService.Instance.Peak() ?? 0); // square root: quiet passages still move
-        var t = Environment.TickCount64 / 1000.0;
-        for (var i = 0; i < bars.Length; i++)
-        {
-            var wobble = 0.65 + 0.35 * Math.Sin(t * (5 + i * 1.7) + i);
-            var target = Math.Clamp(0.22 + peak * wobble, 0.22, 1);
-            // Rise fast, fall slower, like a VU meter.
-            _eqLevels[i] += (target - _eqLevels[i]) * (target > _eqLevels[i] ? 0.6 : 0.2);
-            if (bars[i].RenderTransform is ScaleTransform scale) scale.ScaleY = _eqLevels[i];
-        }
-    }
-
-    private static bool BatterySaver()
-    {
-        try
-        {
-            return Windows.System.Power.PowerManager.EnergySaverStatus == Windows.System.Power.EnergySaverStatus.On;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
+        PillViz.Active = on; // starts the level meter; passive copies beside idle items follow it
     }
 
     // ---------------------------------------------------------------- tools
@@ -2629,6 +2543,7 @@ public partial class NotchWindow : Window
         Place();
         _shapeDrawn = default; // the shape or edge may have changed: redraw even at the same size
         ApplyGeometry();
+        RefreshGlow();
         ApplyCaptureAffinity();
     }
 

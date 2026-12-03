@@ -314,7 +314,7 @@ public partial class WeatherView : UserControl, IToolView
     }
 
     /// <summary>WMO weather interpretation codes → a drawn icon, its colour (resource key) and words.</summary>
-    private static (AppIcon Icon, string Tone, string Text) Describe(int code, bool day) => code switch
+    internal static (AppIcon Icon, string Tone, string Text) Describe(int code, bool day) => code switch
     {
         0 => day ? (AppIcon.WeatherSun, "StarBrush", "Clear") : (AppIcon.MoonStars, "WeatherNightBrush", "Clear"),
         1 => day ? (AppIcon.CloudSun, "StarBrush", "Mainly clear") : (AppIcon.CloudMoon, "WeatherNightBrush", "Mainly clear"),

@@ -30,7 +30,7 @@ public static class ToolRegistry
 
     public static IReadOnlyList<ToolDef> All { get; } =
     [
-        new("home", "Peek", AppIcon.Grid, W, H, () => new HomeView()),
+        new("home", "Peek", AppIcon.Grid, W, HomeHeight(), () => new HomeView()),
         new("ask", "Ask AI", AppIcon.Sparkles, W, H, () => new AskAiView()),
         new("aiusage", "AI Usage", AppIcon.ChartBar, W, H, () => new AiUsageView()),
         new("shelf", "Shelf", AppIcon.ArchiveBox, W, H, () => new ShelfView()),
@@ -53,6 +53,9 @@ public static class ToolRegistry
         new("converter", "Converter", AppIcon.ArrowsLeftRight, W, H, () => new ConverterView()),
         new("emoji", "Emoji", AppIcon.FaceSmile, W, 245, () => new EmojiView()),
     ];
+
+    /// <summary>Home is as tall as its widget rows need (the greeting header takes 48 px).</summary>
+    private static double HomeHeight() => HomeLayout.HeightFor(HomeLayout.Pack(HomeLayout.Current()).Rows) + 48;
 
     /// <summary>Tools added in this release: their tabs get a "new" dot until opened once. Update with each release.</summary>
     public static readonly string[] NewTools = ["screentime", "controls", "subscriptions"];

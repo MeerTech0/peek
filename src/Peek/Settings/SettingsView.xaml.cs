@@ -42,7 +42,7 @@ public partial class SettingsView : UserControl, IToolView
         ["quiet"] = ["Quiet hours", "Quiet while on a call", "Quiet during focus", "Focus events start a session", "Track screen time", "Evening summary", "Add a daily goal", "Rest your eyes", "Stand up", "Drink water"],
         ["calendar"] = ["Pause music", "Join from the reminder"],
         ["automations"] = ["Alerts from scripts", "peek:// links", "Match the app in front", "Morning brief"],
-        ["appearance"] = ["Follow album art", "Tint from wallpaper", "Music bars follow the sound", "Share this look", "Celebrations", "Glow", "Reset theme"],
+        ["appearance"] = ["Follow album art", "Tint from wallpaper", "Music bars follow the sound", "Share this look", "Celebrations", "Border glow", "Glow style", "Glow colour", "Show glow", "Glow intensity", "Music visualizer", "Peak caps", "Visualizer glow", "Reset theme"],
         ["display"] = ["Position", "Shape", "Corner turn", "Clock style", "Second clock", "Sunrise & sunset", "Day timeline", "Unread notifications", "Screen time today", "On a call", "Microphone muted", "Keep awake"],
         ["keyboard"] = ["Command palette", "Explain selected text", "Start focus", "Add a to-do", "Copy text from screen", "Mute microphone", "Keep awake"],
         ["about"] = ["Report a problem", "Request a tool"],
@@ -841,12 +841,45 @@ public partial class SettingsView : UserControl, IToolView
         Section("EFFECTS");
         Row("Celebrations", "Confetti when you finish your last to-do, a cheer at focus streaks (3, 7, 14, 30 days…), and birthdays from your calendar.",
             Toggle(S.Celebrations, v => { S.Celebrations = v; Save(false); }));
-        Row("Glow", "A soft glow around the closed notch: the album's colour while music plays, your accent during a focus session, red while you're on a call.",
-            Toggle(S.NotchGlow, v => { S.NotchGlow = v; Save(false); NotchWindow.Instance?.RefreshGlow(); }));
+        Row("Border glow", "A glowing line around the notch's edge, open or closed. Pick its style, colour and when it shows.",
+            Toggle(S.NotchGlow, v => { S.NotchGlow = v; Save(false); NotchWindow.Instance?.RefreshGlow(); Render(); }));
+        if (S.NotchGlow)
+        {
+            string[] glowStyles = ["Neon", "Soft", "Flow"];
+            Row("Glow style", "Neon: a crisp bright line. Soft: a wide, quiet halo. Flow: the light travels around the border.",
+                Combo(glowStyles, Math.Max(0, Array.IndexOf(glowStyles, S.GlowStyle)),
+                    i => { S.GlowStyle = glowStyles[i]; Save(false); NotchWindow.Instance?.RefreshGlow(); }, 130));
+            string[] glowColors = ["Accent", "Brand", "Album art", "Rainbow"];
+            string[] glowColorIds = ["Accent", "Brand", "Art", "Rainbow"];
+            Row("Glow colour", "Your accent, the Peek pink-to-orange, the cover's colour while music plays, or a flowing rainbow.",
+                Combo(glowColors, Math.Max(0, Array.IndexOf(glowColorIds, S.GlowColor)),
+                    i => { S.GlowColor = glowColorIds[i]; Save(false); NotchWindow.Instance?.RefreshGlow(); }, 130));
+            string[] glowWhens = ["Always", "While music plays", "When open"];
+            string[] glowWhenIds = ["Always", "Music", "Open"];
+            Row("Show glow", "Always, only while music plays, in a focus session or on a call, or only while the notch is open.",
+                Combo(glowWhens, Math.Max(0, Array.IndexOf(glowWhenIds, S.GlowWhen)),
+                    i => { S.GlowWhen = glowWhenIds[i]; Save(false); NotchWindow.Instance?.RefreshGlow(); }, 160));
+            var glowStrength = new Slider { Minimum = 0, Maximum = 1, Value = S.GlowIntensity, Width = 170, VerticalAlignment = VerticalAlignment.Center };
+            glowStrength.ValueChanged += (_, e) =>
+            {
+                S.GlowIntensity = e.NewValue;
+                NotchWindow.Instance?.RefreshGlow(); // live while dragging
+                SettingsService.SaveSoon();
+            };
+            Row("Glow intensity", "How bright the line and its halo are.", glowStrength);
+        }
         Row("Only music bars while playing", "Keep your items on the closed notch while music plays, with just the music bars instead of the song's art and title. The song is still in Now Playing.",
             Toggle(S.MusicBarsOnly, v => { S.MusicBarsOnly = v; Save(false); NotchActivityService.Instance.Refresh(); }));
         Row("Music bars follow the sound", "The bars on the closed notch move with what's playing. Off, or on battery saver, they sway on their own.",
             Toggle(S.ReactivePill, v => { S.ReactivePill = v; Save(false); }));
+        string[] vizStyles = ["Bars", "Wave"];
+        Row("Music visualizer", "The look of the visualizer on the closed notch, beside your items, in Now Playing and on Home: crisp bars, or a smooth mirrored wave.",
+            Combo(vizStyles, Math.Max(0, Array.IndexOf(vizStyles, S.VisualizerStyle)),
+                i => { S.VisualizerStyle = vizStyles[i]; Save(); }, 130));
+        Row("Peak caps", "A small cap above each bar that holds the loudest level, then falls back.",
+            Toggle(S.VisualizerPeaks, v => { S.VisualizerPeaks = v; Save(); }));
+        Row("Visualizer glow", "A soft glow behind the bars.",
+            Toggle(S.VisualizerGlow, v => { S.VisualizerGlow = v; Save(); }));
 
         Section("GLASS");
         var strength = new Slider { Minimum = 0, Maximum = 1, Value = S.GlassStrength, Width = 170, VerticalAlignment = VerticalAlignment.Center, IsEnabled = S.Glass };

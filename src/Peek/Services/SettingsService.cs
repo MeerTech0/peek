@@ -8,6 +8,14 @@ public enum OpenMode
     Click,
 }
 
+/// <summary>One widget on the Home screen: its type id, width in columns (1–4) and height in rows (1–3).</summary>
+public sealed class HomeWidgetPlacement
+{
+    public string Type { get; set; } = "";
+    public int W { get; set; } = 1;
+    public int H { get; set; } = 1;
+}
+
 public sealed class AppSettings
 {
     public OpenMode OpenMode { get; set; } = OpenMode.Hover;
@@ -125,6 +133,9 @@ public sealed class AppSettings
 
     public string LastTool { get; set; } = "home";
 
+    /// <summary>Widgets on the Home screen, in order. Null = the default layout (an empty list = none).</summary>
+    public List<HomeWidgetPlacement>? HomeWidgets { get; set; }
+
     /// <summary>Look for a newer version (Microsoft Store or GitHub releases) and say so once per version.</summary>
     public bool CheckForUpdates { get; set; } = true;
     public string? UpdateNotified { get; set; }
@@ -135,9 +146,16 @@ public sealed class AppSettings
     public string ThemeAccent { get; set; } = "auto"; // "auto" = the scheme's own accent
     public bool Celebrations { get; set; } = true;  // confetti on an empty to-do list, focus streaks, birthdays
     public List<string> Celebrated { get; set; } = new(); // "yyyy-MM-dd|what" already celebrated
-    public bool NotchGlow { get; set; } = true;     // a soft glow around the closed notch: music, focus, calls
+    public bool NotchGlow { get; set; } = true;     // a glowing border around the notch (Appearance › Border glow)
+    public string GlowStyle { get; set; } = "Neon"; // "Neon" (crisp line) | "Soft" (wide halo) | "Flow" (light travels around)
+    public string GlowColor { get; set; } = "Brand"; // "Accent" | "Brand" | "Art" (the cover's colour) | "Rainbow"
+    public string GlowWhen { get; set; } = "Always"; // "Always" | "Music" (music, focus, calls) | "Open" (only while open)
+    public double GlowIntensity { get; set; } = 0.7; // 0..1
     public bool MusicBarsOnly { get; set; }            // while music plays the closed notch keeps your idle items, plus the music bars
     public bool ReactivePill { get; set; } = true;   // the closed notch's music bars follow the sound (not on battery saver)
+    public string VisualizerStyle { get; set; } = "Bars"; // "Bars" | "Wave"
+    public bool VisualizerPeaks { get; set; } = true;      // a cap above each bar that holds the loudest level
+    public bool VisualizerGlow { get; set; } = true;       // a soft glow behind the bars
     public bool AlbumAccent { get; set; }             // while music plays, the accent follows the cover
     public bool Glass { get; set; }                    // see-through, tinted notch with a glass sheen
     public double GlassStrength { get; set; } = 0.6;   // 0 = nearly clear, 1 = nearly opaque tint
