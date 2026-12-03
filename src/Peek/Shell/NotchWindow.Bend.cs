@@ -94,9 +94,8 @@ public partial class NotchWindow
         var oldArm = Math.Max(0, (_bendFromSpan - _bendToDepth) * (1 - e));
         var newArm = Math.Max(0, (_bendToSpan - _bendFromDepth) * e);
         var radius = Floating ? Math.Min(_bendFromDepth, _bendToDepth) / 2 : RadiusCollapsed;
-        Shape.Data = LGeometry(_corner + (_armOld + _armNew) * gap, _armOld, _armNew,
-            oldArm, newArm, _bendFromDepth, _bendToDepth, radius, outerRadius: Floating ? radius * 0.6 : 0);
-        if (GlassSheen.Visibility == Visibility.Visible) GlassSheen.Data = GlassGlow.Data = Shape.Data;
+        SetOutline(LGeometry(_corner + (_armOld + _armNew) * gap, _armOld, _armNew,
+            oldArm, newArm, _bendFromDepth, _bendToDepth, radius, outerRadius: Floating ? radius * 0.6 : 0));
     }
 
     /// <summary>

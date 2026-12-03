@@ -54,6 +54,8 @@
                     <TextBlock Text="{Binding SourceApp}" Style="{StaticResource Caps}" />
                     <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
                     <TextBlock x:Name="LyricsStatus" Style="{StaticResource SubText}" Margin="0,2,0,0" />
+                    <!-- The music visualizer (Shell/AudioVisualizer.cs), in the same style as the closed notch's. -->
+                    <hero:AudioVisualizer x:Name="Viz" Height="38" Margin="0,7,0,1" Bands="40" />
                     <Grid Margin="0,8,0,0">
                         <TextBlock Text="{Binding PositionText}" Style="{StaticResource SubText}" FontWeight="Normal" FontSize="11" Typography.NumeralAlignment="Tabular" />
                         <TextBlock Text="{Binding DurationText}" Style="{StaticResource SubText}" FontWeight="Normal" FontSize="11" HorizontalAlignment="Right"

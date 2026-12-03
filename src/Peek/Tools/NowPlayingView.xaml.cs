@@ -17,6 +17,7 @@ public partial class NowPlayingView : UserControl, IToolView
     private IReadOnlyList<LyricLine>? _lines;
     private string _trackKey = "";
     private int _current = -2;
+    private bool _lyrics; // the lyrics panel is up (the visualizer lives in the controls panel)
     private static NowPlayingService Service => NowPlayingService.Instance;
 
     public NowPlayingView()
@@ -33,10 +34,22 @@ public partial class NowPlayingView : UserControl, IToolView
         Service.Tick();
         _ = LoadLyricsAsync();
         UpdateTint();
+        UpdateViz();
         _timer.Start();
     }
 
-    public void OnHidden() => _timer.Stop();
+    public void OnHidden()
+    {
+        Viz.Active = false;
+        _timer.Stop();
+    }
+
+    /// <summary>The visualizer takes the cover's colour and runs only while this page is on screen and something plays.</summary>
+    private void UpdateViz()
+    {
+        Viz.Tint = NotchWindow.WaveColor(Service.ArtTint);
+        Viz.Active = !_lyrics && Service.IsPlaying;
+    }
 
     private void OnServiceChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -44,12 +57,14 @@ public partial class NowPlayingView : UserControl, IToolView
         {
             case nameof(NowPlayingService.IsPlaying):
                 UpdatePlayGlyph();
+                UpdateViz();
                 break;
             case nameof(NowPlayingService.Title) or nameof(NowPlayingService.Artist) or nameof(NowPlayingService.Duration):
                 if (IsVisible) _ = LoadLyricsAsync();
                 break;
             case nameof(NowPlayingService.ArtTint):
                 UpdateTint();
+                UpdateViz();
                 break;
         }
     }
@@ -106,8 +121,10 @@ public partial class NowPlayingView : UserControl, IToolView
 
     private void ShowLyrics(bool on)
     {
+        _lyrics = on;
         LyricsPanel.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         ControlsPanel.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
+        UpdateViz();
     }
 
     /// <summary>Brightens the current line and glides it to the vertical center.</summary>
