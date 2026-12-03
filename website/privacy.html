@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Peek</title>
+<meta name="description" content="Peek has no accounts, no analytics and no advertising. Your data stays on your PC. Created by Onyz Studio founder Sameer.">
+<meta name="theme-color" content="#06070b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className="js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav scrolled" id="nav">
+  <a class="brand" href="index.html" aria-label="Peek — home">
+    <span class="mark mark-nav"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-nav" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-nav" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-nav"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-nav)" mask="url(#pm-nav)"/><path class="pupil" fill="url(#pg-nav)" clip-path="url(#pc-nav)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+    <span class="word">Peek</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#features">Features</a>
+    <a href="index.html#tools">Tools</a>
+    <a href="index.html#download">Download</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-ghost btn-sm" href="index.html">← Back to Peek</a>
+</header>
+
+<main id="main">
+<section class="section doc">
+  <div class="wrap narrow">
+    <span class="kicker">Privacy</span>
+    <h1>Your data stays on your PC.</h1>
+    <p class="lede">Peek has no accounts, no analytics and no advertising. This page lists exactly what the app stores and the only network requests it can make. Effective October 28, 2026.</p>
+    <div class="doc-body">
+<p><strong>Effective date:</strong> October 28, 2026</p>
+<p>Peek ("the app") is a Windows utility developed by Onyz Studio. This policy explains what data the app handles. In short: <strong>your data stays on your PC — the app has no accounts, no analytics, and no advertising.</strong></p>
+<h2>1. Data stored on your device</h2>
+<p>Everything the app saves lives locally under <code>%LOCALAPPDATA%\Peek</code> (settings, notes, to-dos, calendar events, clipboard history, shelf items, logs). Nothing is uploaded to the developer or any first-party server, because there isn't one.</p>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Where it lives</th><th>Notes</th></tr></thead><tbody><tr><td>Settings &amp; preferences (theme, tools, hotkeys)</td><td>Your PC only</td><td>Never transmitted</td></tr><tr><td>Quick notes, to-dos, calendar events</td><td>Your PC only</td><td>Never transmitted</td></tr><tr><td>Clipboard history</td><td>Your PC only</td><td>Clips flagged private by password managers are skipped</td></tr><tr><td>Shelf files/text you park on the notch</td><td>Your PC only</td><td>Auto-expires per your retention setting</td></tr><tr><td>Profile name, avatar</td><td>Your PC only</td><td>Optional, used for the greeting</td></tr><tr><td>AI usage stats (Claude Code and Codex logs, OpenCode's local database, Antigravity's cached quota)</td><td>Read from your user profile folder, displayed locally</td><td>Never transmitted</td></tr><tr><td>API keys (Anthropic / OpenAI / Google / DeepSeek)</td><td>Your PC only, encrypted with Windows DPAPI</td><td>Only sent to the provider you choose (see §2)</td></tr><tr><td>Subscribed calendar links (.ics)</td><td>Your PC only, encrypted with Windows DPAPI</td><td>Only used to fetch that calendar (see §2)</td></tr><tr><td>Events from subscribed calendars</td><td>Your PC only (<code>events-feed.json</code>)</td><td>A local copy, refreshed every 30 minutes; never transmitted</td></tr><tr><td>Windows notifications (title, text, app name)</td><td>Read on your PC, shown on the notch for a few seconds; kept in a local history file for up to 30 days unless you turn history off</td><td>Never transmitted</td></tr></tbody></table></div>
+<h2>2. Network requests (only when you use the feature)</h2>
+<p>The app makes internet requests only for features you use — while the tool is open, or periodically for items you choose to show on the closed notch (e.g. weather, stocks, AI usage) — and only to these third-party services:</p>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>Service</th><th>What is sent</th></tr></thead><tbody><tr><td>Weather</td><td>Open-Meteo (<code>api.open-meteo.com</code>, <code>geocoding-api.open-meteo.com</code>)</td><td>City name you search, coordinates, unit preference</td></tr><tr><td>Stocks</td><td>Yahoo Finance (<code>query1.finance.yahoo.com</code>)</td><td>Ticker symbols on your watchlist</td></tr><tr><td>Lyrics (Now Playing)</td><td>LRCLIB (<code>lrclib.net</code>)</td><td>Current artist and track name</td></tr><tr><td>Ask AI</td><td>Anthropic, OpenAI, Google Generative Language or DeepSeek API — only the one you select</td><td>Your messages and that provider's API key</td></tr><tr><td>AI Usage — Claude plan limits</td><td>Anthropic (<code>api.anthropic.com</code>)</td><td>Claude Code's own sign-in token, to read your plan usage</td></tr><tr><td>AI Usage — Cursor</td><td>Cursor (<code>cursor.com</code>)</td><td>Cursor's own saved sign-in, to read your plan usage</td></tr><tr><td>AI Usage — DeepSeek balance</td><td>DeepSeek (<code>api.deepseek.com</code>)</td><td>Your DeepSeek API key, to read your balance</td></tr><tr><td>Subscribed calendars</td><td>The calendar service whose link you added (e.g. Google, Outlook, iCloud)</td><td>A request for that link, every 30 minutes</td></tr><tr><td>Update checks (GitHub builds)</td><td>GitHub (<code>api.github.com</code>, <code>github.com</code>)</td><td>A request for the latest release; the MSI install also downloads the new installer</td></tr><tr><td>Update checks (Microsoft Store build)</td><td>Microsoft Store</td><td>Handled by Windows' Store service</td></tr></tbody></table></div>
+<p>These providers process requests under their own privacy policies. The app's developer receives none of this data.</p>
+<h2>3. What the app does NOT do</h2>
+<ul><li>No user accounts or sign-in.</li><li>No telemetry, analytics, crash reporting, or tracking of any kind.</li><li>No advertising and no sale or sharing of personal data.</li><li>No network activity outside the features above; everything else works fully offline.</li><li>Media playback info (title, artist, art) is read through the Windows system media API on-device and never leaves your PC except as described in §2 (lyrics lookup).</li></ul>
+<h2>4. System integrations (all local, under your control)</h2>
+<ul><li><strong>Open at login:</strong> on by default. The Microsoft Store version uses Windows' startup task; other versions add an entry to the <code>HKCU\...\Run</code> registry key. Turn it off in Settings → General → Open at login (or Task Manager → Startup apps).</li><li><strong>Notifications:</strong> with your permission (Windows notification access), the app reads incoming Windows notifications to show them briefly on the notch. You can turn this off or mute individual apps in Settings → General → Notifications. Notifications shown on the notch are saved in a history file on your PC (<code>notifications.json</code>) for up to 30 days so you can reread them in the Notifications tool; you can delete them one by one, clear all, or turn history off in Settings → General → Notifications. Notification content is never sent anywhere.</li><li><strong>Global hotkey</strong> (<code>Ctrl+Alt+N</code>): handled locally to open the panel.</li><li><strong>Clipboard monitoring:</strong> runs only while the app is running; history never leaves the device. Clear it anytime from the Clipboard tool.</li><li><strong>Device alerts:</strong> to show short alerts on the notch, the app reads on your PC the battery and charger status, the speaker volume, which paired Bluetooth devices are connected (their names), and the names of files that finish downloading into your Downloads folder. None of this is stored or sent anywhere. Each alert can be turned off in Settings → General → Notifications.</li><li><strong>Hide for these apps:</strong> if you list apps in Settings → General, the app checks which app is in front (its process name only) to hide the notch for them. Only your list is saved; nothing is sent anywhere.</li><li><strong>Fonts:</strong> a bundled Bengali font is installed per-user on first run so mixed-language text renders correctly.</li></ul>
+<h2>5. Data retention &amp; deletion</h2>
+<ul><li>Shelf items expire automatically after your chosen retention period (default 7 days).</li><li>To erase everything, quit the app and delete <code>%LOCALAPPDATA%\Peek</code>, then uninstall. Uninstalling via the Microsoft Store removes the app; delete the data folder if you want all local data gone.</li></ul>
+<h2>6. Children's privacy</h2>
+<p>The app collects no data from anyone, including children under 13. It is a general-utility offline-first tool with no age-gated content.</p>
+<h2>7. Changes to this policy</h2>
+<p>If the app's data practices change, this policy will be updated and the effective date revised. Material changes will be noted in the release notes.</p>
+<h2>8. Contact</h2>
+<p>Questions about this policy: <strong><a href="https://github.com/MeerTech0/peek/issues">open an issue on GitHub</a></strong>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="mark mark-foot"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-foot" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-foot"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-foot)" mask="url(#pm-foot)"/><path class="pupil" fill="url(#pg-foot)" clip-path="url(#pc-foot)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+      <div><b>Peek</b><span>Created by Onyz Studio founder Sameer</span></div>
+    </div>
+    <nav class="foot-links" aria-label="Links">
+      <a href="https://github.com/MeerTech0/peek">GitHub</a>
+      <a href="https://github.com/MeerTech0/peek/releases">Releases</a>
+      <a href="index.html">Home</a>
+      <a href="https://github.com/MeerTech0/peek/issues">Report an issue</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> Onyz Studio. Peek and the Peek logo are trademarks of Onyz Studio.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

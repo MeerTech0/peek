@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peek — Everything you need, one peek away</title>
+<meta name="description" content="Peek is a dynamic island for Windows: a small notch at the top of your screen that springs open into music, AI, files, timers and more. Created by Onyz Studio founder Sameer.">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Peek — the dynamic island for Windows">
+<meta property="og:description" content="A small notch sits at the top of your screen and springs open into music, AI, files, timers and more — then gets out of your way.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://peek.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className="js";</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Peek — home">
+    <span class="mark mark-nav"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-nav" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-nav" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-nav"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-nav)" mask="url(#pm-nav)"/><path class="pupil" fill="url(#pg-nav)" clip-path="url(#pc-nav)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+    <span class="word">Peek</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#live">Live icon</a>
+    <a href="#tools">Tools</a>
+    <a href="#download">Download</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-primary btn-sm" data-dl="msi" data-pending="Releases" href="https://github.com/MeerTech0/peek/releases/latest/download/Peek-Setup.msi">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.25C12.4142 2.25 12.75 2.58579 12.75 3L12.75 19.1893L18.9697 12.9697C19.2626 12.6768 19.7374 12.6768 20.0303 12.9697C20.3232 13.2626 20.3232 13.7374 20.0303 14.0303L12.5303 21.5303C12.2374 21.8232 11.7626 21.8232 11.4697 21.5303L3.96967 14.0303C3.67678 13.7374 3.67678 13.2626 3.96967 12.9697C4.26256 12.6768 4.73744 12.6768 5.03033 12.9697L11.25 19.1893L11.25 3C11.25 2.58579 11.5858 2.25 12 2.25Z"/></svg><span>Download</span>
+  </a>
+</header>
+
+<main id="main">
+
+<!-- ───────────────────────────── hero ───────────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-head">
+    <div class="eyebrow">
+      <span class="tag"><i class="dot"></i>Peek for Windows</span>
+      <span class="by">Created by Onyz Studio founder Sameer</span>
+    </div>
+    <h1>Everything you need,<br><span class="grad">one peek away.</span></h1>
+    <p class="lede">A small notch sits at the top of your screen and springs open into music, AI, files, timers and more — then gets out of your way.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" data-dl="msi" data-pending="Releases on GitHub" href="https://github.com/MeerTech0/peek/releases/latest/download/Peek-Setup.msi">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2.25 5.25C2.25 3.59315 3.59315 2.25 5.25 2.25H18.75C20.4069 2.25 21.75 3.59315 21.75 5.25V15C21.75 16.6569 20.4069 18 18.75 18H15.75V18.2574C15.75 18.8541 15.9871 19.4264 16.409 19.8483L17.0303 20.4697C17.2448 20.6842 17.309 21.0068 17.1929 21.287C17.0768 21.5673 16.8033 21.75 16.5 21.75H7.5C7.19665 21.75 6.92318 21.5673 6.80709 21.287C6.691 21.0068 6.75517 20.6842 6.96967 20.4697L7.59099 19.8484C8.01295 19.4264 8.25 18.8541 8.25 18.2574V18H5.25C3.59315 18 2.25 16.6569 2.25 15V5.25ZM3.75 5.25V12.75C3.75 13.5784 4.42157 14.25 5.25 14.25H18.75C19.5784 14.25 20.25 13.5784 20.25 12.75V5.25C20.25 4.42157 19.5784 3.75 18.75 3.75H5.25C4.42157 3.75 3.75 4.42157 3.75 5.25Z"/></svg><span>Download for Windows</span>
+      </a>
+      <a class="btn btn-ghost btn-lg" data-dl="exe" href="https://github.com/MeerTech0/peek/releases/latest/download/Peek-Portable.exe">
+        <span>Portable .exe</span>
+      </a>
+    </div>
+    <p class="meta"><span data-ver>Version 1.0</span><i></i>Windows 10 (2004+) or 11<i></i>64-bit<i></i>Free<i></i>No account</p>
+  </div>
+
+  <!-- the notch, live -->
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage" data-open="false">
+      <div class="screen">
+        <div class="wallpaper" aria-hidden="true"></div>
+        <div class="desk-clock" aria-hidden="true"><b data-clock>12:40</b><span data-ampm>AM</span></div>
+
+        <div class="notch" id="notch" data-open="false">
+          <!-- closed pill -->
+          <div class="pill">
+            <span class="art art-1"></span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="pill-title">Golden Hour</span>
+            <span class="pill-timer" data-countdown="760">12:40</span>
+          </div>
+
+          <!-- open panel -->
+          <div class="panel">
+            <header class="panel-head">
+              <div class="panel-title"><span class="mark mark-20"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-panel" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-panel" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-panel"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-panel)" mask="url(#pm-panel)"/><path class="pupil" fill="url(#pg-panel)" clip-path="url(#pc-panel)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span><b>Peek</b></div>
+              <div class="panel-meta"><span class="chip" data-date>Sat, Nov 21</span><span class="clock"><b data-clock>12:40</b><small data-ampm>AM</small></span></div>
+            </header>
+
+            <div class="panel-body">
+              <!-- Home -->
+              <section class="tab on" data-panel="home">
+                <div class="card np">
+                  <span class="art art-1 big"></span>
+                  <div class="np-info">
+                    <div class="cap">Now Playing</div>
+                    <div class="np-title">Golden Hour</div>
+                    <div class="np-sub">Lumen Drive · Google Chrome</div>
+                    <div class="bar"><i></i></div>
+                    <div class="times"><span>1:34</span><span>3:34</span></div>
+                    <div class="controls">
+                      <svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,47.88V208.12a16,16,0,0,1-24.43,13.43L64,146.77V216a8,8,0,0,1-16,0V40a8,8,0,0,1,16,0v69.23L183.57,34.45A15.95,15.95,0,0,1,208,47.88Z"/></svg><span class="play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="card">
+                    <div class="card-h"><b>Today</b><span class="badge">3</span></div>
+                    <div class="ev"><i></i><span>Team standup</span><em>09:30</em></div>
+                    <div class="ev"><i></i><span>Lunch with Sam</span><em>13:00</em></div>
+                  </div>
+                  <div class="card">
+                    <div class="card-h"><b>Reminders</b><span class="badge">4</span></div>
+                    <div class="rm"><i></i><span>Review Q4 roadmap with design</span></div>
+                    <div class="rm"><i></i><span>Send release notes for v1.0</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Now Playing -->
+              <section class="tab" data-panel="music">
+                <div class="card np np-wide">
+                  <span class="art art-1 huge"></span>
+                  <div class="np-info">
+                    <div class="cap">Now Playing</div>
+                    <div class="np-title">Golden Hour</div>
+                    <div class="np-sub">Lumen Drive · Google Chrome</div>
+                    <div class="lyrics"><p>Sunlight on the dashboard glass</p><p class="cur">Every mile a little brighter</p><p>Hold the moment, let it pass</p></div>
+                    <div class="bar"><i></i></div>
+                    <div class="controls">
+                      <svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,47.88V208.12a16,16,0,0,1-24.43,13.43L64,146.77V216a8,8,0,0,1-16,0V40a8,8,0,0,1,16,0v69.23L183.57,34.45A15.95,15.95,0,0,1,208,47.88Z"/></svg><span class="play"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></span><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Ask AI -->
+              <section class="tab" data-panel="ai">
+                <div class="chat">
+                  <div class="bubble me">Explain this error: Cannot read properties of undefined</div>
+                  <div class="bubble ai"><b>Peek AI</b>That happens when you read a property of a value that is <code>undefined</code>. Check the object exists before you use it — for example <code>user?.name</code> — or give it a default with <code>?? "Guest"</code>.</div>
+                  <div class="composer"><span>Ask anything…</span><em>Claude · ChatGPT · Gemini · DeepSeek</em><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.4697 2.46967C11.7626 2.17678 12.2374 2.17678 12.5303 2.46967L20.0303 9.96967C20.3232 10.2626 20.3232 10.7374 20.0303 11.0303C19.7374 11.3232 19.2626 11.3232 18.9697 11.0303L12.75 4.81066V21C12.75 21.4142 12.4142 21.75 12 21.75C11.5858 21.75 11.25 21.4142 11.25 21V4.81066L5.03033 11.0303C4.73744 11.3232 4.26256 11.3232 3.96967 11.0303C3.67678 10.7374 3.67678 10.2626 3.96967 9.96967L11.4697 2.46967Z"/></svg></div>
+                </div>
+              </section>
+
+              <!-- Timers -->
+              <section class="tab" data-panel="timer">
+                <div class="timers">
+                  <div class="card tm"><div class="ring"><b>25:00</b></div><span>Pomodoro</span><em>Focus</em></div>
+                  <div class="card tm on"><div class="ring"><b data-countdown="760">12:40</b></div><span>Countdown</span><em>Running</em></div>
+                  <div class="card tm"><div class="ring"><b>00:00</b></div><span>Stopwatch</span><em>Ready</em></div>
+                </div>
+              </section>
+
+              <!-- System -->
+              <section class="tab" data-panel="system">
+                <div class="sys">
+                  <div class="card meter"><span>CPU</span><b>34%</b><div class="bar"><i style="width:34%"></i></div></div>
+                  <div class="card meter"><span>Memory</span><b>62%</b><div class="bar"><i style="width:62%"></i></div></div>
+                  <div class="card meter"><span>Disk</span><b>48%</b><div class="bar"><i style="width:48%"></i></div></div>
+                  <div class="card meter"><span>Battery</span><b>84%</b><div class="bar"><i style="width:84%"></i></div></div>
+                </div>
+              </section>
+            </div>
+
+            <nav class="tabbar" aria-label="Notch tools">
+              <button type="button" class="on" data-tab="home" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 6C3 4.34315 4.34315 3 6 3H8.25C9.90685 3 11.25 4.34315 11.25 6V8.25C11.25 9.90685 9.90685 11.25 8.25 11.25H6C4.34315 11.25 3 9.90685 3 8.25V6ZM12.75 6C12.75 4.34315 14.0931 3 15.75 3H18C19.6569 3 21 4.34315 21 6V8.25C21 9.90685 19.6569 11.25 18 11.25H15.75C14.0931 11.25 12.75 9.90685 12.75 8.25V6ZM3 15.75C3 14.0931 4.34315 12.75 6 12.75H8.25C9.90685 12.75 11.25 14.0931 11.25 15.75V18C11.25 19.6569 9.90685 21 8.25 21H6C4.34315 21 3 19.6569 3 18V15.75ZM12.75 15.75C12.75 14.0931 14.0931 12.75 15.75 12.75H18C19.6569 12.75 21 14.0931 21 15.75V18C21 19.6569 19.6569 21 18 21H15.75C14.0931 21 12.75 19.6569 12.75 18V15.75Z"/></svg></button>
+              <button type="button" data-tab="music" aria-label="Now Playing"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.9516 1.65124C20.1395 1.79297 20.25 2.01466 20.25 2.25001V5.98344C20.2503 5.99476 20.2503 6.00606 20.25 6.01732V16.3028C20.25 17.6423 19.3621 18.8194 18.0742 19.1874L16.7542 19.5645C15.1234 20.0305 13.5 18.806 13.5 17.1099C13.5 15.9701 14.2556 14.9684 15.3515 14.6553L17.6621 13.9951C18.306 13.8111 18.75 13.2225 18.75 12.5528V6.9943L9.75 9.56573V19.3028C9.75 20.6423 8.86207 21.8194 7.57416 22.1874L6.25418 22.5645C4.62337 23.0305 3 21.806 3 20.1099C3 18.9701 3.75559 17.9684 4.85153 17.6553L7.16208 16.9951C7.80603 16.8111 8.25 16.2225 8.25 15.5528V9.01659C8.24974 9.00526 8.24974 8.99395 8.25 8.98268V5.25001C8.25 4.91515 8.47198 4.62086 8.79396 4.52886L19.294 1.52886C19.5202 1.46421 19.7638 1.50952 19.9516 1.65124Z"/></svg></button>
+              <button type="button" data-tab="ai" aria-label="Ask AI"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 4.5C9.33486 4.5 9.62915 4.72198 9.72114 5.04396L10.5343 7.89015C10.8903 9.13593 11.8641 10.1097 13.1099 10.4657L15.956 11.2789C16.278 11.3709 16.5 11.6651 16.5 12C16.5 12.3349 16.278 12.6291 15.956 12.7211L13.1098 13.5343C11.8641 13.8903 10.8903 14.8641 10.5343 16.1099L9.72114 18.956C9.62915 19.278 9.33486 19.5 9 19.5C8.66514 19.5 8.37085 19.278 8.27886 18.956L7.46566 16.1099C7.10972 14.8641 6.13593 13.8903 4.89015 13.5343L2.04396 12.7211C1.72198 12.6291 1.5 12.3349 1.5 12C1.5 11.6651 1.72198 11.3709 2.04396 11.2789L4.89015 10.4657C6.13593 10.1097 7.10972 9.13593 7.46566 7.89015L8.27886 5.04396C8.37085 4.72198 8.66514 4.5 9 4.5Z M18 1.5C18.3442 1.5 18.6441 1.73422 18.7276 2.0681L18.9865 3.10356C19.2216 4.04406 19.9559 4.7784 20.8964 5.01353L21.9319 5.27239C22.2658 5.35586 22.5 5.65585 22.5 6C22.5 6.34415 22.2658 6.64414 21.9319 6.72761L20.8964 6.98647C19.9559 7.2216 19.2216 7.95594 18.9865 8.89644L18.7276 9.9319C18.6441 10.2658 18.3442 10.5 18 10.5C17.6558 10.5 17.3559 10.2658 17.2724 9.9319L17.0135 8.89644C16.7784 7.95594 16.0441 7.2216 15.1036 6.98647L14.0681 6.72761C13.7342 6.64414 13.5 6.34415 13.5 6C13.5 5.65585 13.7342 5.35586 14.0681 5.27239L15.1036 5.01353C16.0441 4.7784 16.7784 4.04406 17.0135 3.10356L17.2724 2.0681C17.3559 1.73422 17.6558 1.5 18 1.5Z M16.5 15C16.8228 15 17.1094 15.2066 17.2115 15.5128L17.6058 16.6956C17.7551 17.1435 18.1065 17.4949 18.5544 17.6442L19.7372 18.0385C20.0434 18.1406 20.25 18.4272 20.25 18.75C20.25 19.0728 20.0434 19.3594 19.7372 19.4615L18.5544 19.8558C18.1065 20.0051 17.7551 20.3565 17.6058 20.8044L17.2115 21.9872C17.1094 22.2934 16.8228 22.5 16.5 22.5C16.1772 22.5 15.8906 22.2934 15.7885 21.9872L15.3942 20.8044C15.2449 20.3565 14.8935 20.0051 14.4456 19.8558L13.2628 19.4615C12.9566 19.3594 12.75 19.0728 12.75 18.75C12.75 18.4272 12.9566 18.1406 13.2628 18.0385L14.4456 17.6442C14.8935 17.4949 15.2449 17.1435 15.3942 16.6956L15.7885 15.5128C15.8906 15.2066 16.1772 15 16.5 15Z"/></svg></button>
+              <button type="button" data-tab="timer" aria-label="Timers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-5 2.66a1 1 0 0 0 -.993 .883l-.007 .117v5l.009 .131a1 1 0 0 0 .197 .477l.087 .1l3 3l.094 .082a1 1 0 0 0 1.226 0l.094 -.083l.083 -.094a1 1 0 0 0 0 -1.226l-.083 -.094l-2.707 -2.708v-4.585l-.007 -.117a1 1 0 0 0 -.993 -.883z"/></svg></button>
+              <button type="button" data-tab="system" aria-label="System"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16.5 7.5H7.5V16.5H16.5V7.5Z M8.25 2.25C8.66421 2.25 9 2.58579 9 3V3.75H11.25V3C11.25 2.58579 11.5858 2.25 12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V3.75H15V3C15 2.58579 15.3358 2.25 15.75 2.25C16.1642 2.25 16.5 2.58579 16.5 3V3.75H17.25C18.9069 3.75 20.25 5.09315 20.25 6.75V7.5H21C21.4142 7.5 21.75 7.83579 21.75 8.25C21.75 8.66421 21.4142 9 21 9H20.25V11.25H21C21.4142 11.25 21.75 11.5858 21.75 12C21.75 12.4142 21.4142 12.75 21 12.75H20.25V15H21C21.4142 15 21.75 15.3358 21.75 15.75C21.75 16.1642 21.4142 16.5 21 16.5H20.25V17.25C20.25 18.9069 18.9069 20.25 17.25 20.25H16.5V21C16.5 21.4142 16.1642 21.75 15.75 21.75C15.3358 21.75 15 21.4142 15 21V20.25H12.75V21C12.75 21.4142 12.4142 21.75 12 21.75C11.5858 21.75 11.25 21.4142 11.25 21V20.25H9V21C9 21.4142 8.66421 21.75 8.25 21.75C7.83579 21.75 7.5 21.4142 7.5 21V20.25H6.75C5.09315 20.25 3.75 18.9069 3.75 17.25V16.5H3C2.58579 16.5 2.25 16.1642 2.25 15.75C2.25 15.3358 2.58579 15 3 15H3.75V12.75H3C2.58579 12.75 2.25 12.4142 2.25 12C2.25 11.5858 2.58579 11.25 3 11.25H3.75V9H3C2.58579 9 2.25 8.66421 2.25 8.25C2.25 7.83579 2.58579 7.5 3 7.5H3.75V6.75C3.75 5.09315 5.09315 3.75 6.75 3.75H7.5V3C7.5 2.58579 7.83579 2.25 8.25 2.25ZM6 6.75C6 6.33579 6.33579 6 6.75 6H17.25C17.6642 6 18 6.33579 18 6.75V17.25C18 17.6642 17.6642 18 17.25 18H6.75C6.33579 18 6 17.6642 6 17.25V6.75Z"/></svg></button>
+              <span class="sep"></span>
+              <span class="gear" aria-hidden="true"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,130.16q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.6,107.6,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.29,107.29,0,0,0-26.25-10.86,8,8,0,0,0-7.06,1.48L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.6,107.6,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></svg></span>
+            </nav>
+          </div>
+        </div>
+
+        <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage-foot">
+    <span class="hint-desk">Hover or click the notch to try it</span><span class="hint-touch">Tap the notch to try it</span>
+    <button type="button" class="link" id="notchToggle" aria-pressed="false">Open the notch</button>
+    <button type="button" class="link" id="replay">Replay demo</button>
+  </div>
+</section>
+
+<!-- ───────────────────────────── facts ───────────────────────────── -->
+<section class="facts">
+  <div class="wrap">
+    <div><b>22</b><span>tools in the notch</span></div>
+    <div><b>19</b><span>color schemes</span></div>
+    <div><b>24</b><span>accents</span></div>
+    <div><b>0</b><span>accounts, ads or trackers</span></div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── features ───────────────────────────── -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Features</span>
+      <h2>Small on screen.<br><span class="grad">Big on everything.</span></h2>
+      <p>Peek stays out of the way until you need it, then springs open into the tools you actually use.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card span2 reveal">
+        <div class="illo illo-open" aria-hidden="true">
+          <div class="mini"><div class="mini-notch"><i></i><i></i><i></i></div></div>
+          <div class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></div>
+        </div>
+        <h3>Always there, never in the way.</h3>
+        <p>Hover the notch, click it, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>. It steps aside for full-screen videos, games and the apps you pick.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="illo illo-idle" aria-hidden="true">
+          <div class="idle-pill"><span>12:40</span><span>18° · London</span><span>84%</span><span>↓ 12 MB/s</span></div>
+        </div>
+        <h3>Useful while closed.</h3>
+        <p>Live music, timers and reminders stay in the pill, plus an idle view you choose: clock, weather, battery, network speed, AI limits and more.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="illo illo-alert" aria-hidden="true">
+          <div class="alert-pill"></div>
+          <div class="alert"><b>Netflix renews in 2 days</b><span>USD 15.49 · cancel before then if you don't need it</span></div>
+        </div>
+        <h3>Alerts that don't interrupt.</h3>
+        <p>Reminders, Windows notifications, downloads, Bluetooth and battery events pop out of the notch for a moment, then go away.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="illo illo-private" aria-hidden="true">
+          <div class="lock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h1.25c.69 0 1.25.56 1.25 1.25v8.5c0 .69-.56 1.25-1.25 1.25h-12.5C4.56 21.5 4 20.94 4 20.25v-8.5C4 11.06 4.56 10.5 5.25 10.5H7Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg></div>
+          <div class="chips"><span>No account</span><span>No analytics</span><span>No ads</span></div>
+        </div>
+        <h3>Private by design.</h3>
+        <p>Everything is stored on your PC. Keys and calendar links are encrypted with Windows DPAPI, and nothing is uploaded to us.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="illo illo-look" aria-hidden="true">
+          <div class="swatches"><i style="background:#FF4F79"></i><i style="background:#BF5AF2"></i><i style="background:#0A84FF"></i><i style="background:#30D158"></i><i style="background:#FF9F0A"></i><i style="background:#64D2FF"></i><i style="background:#FF453A"></i><i style="background:#9A9AA2"></i></div>
+          <div class="accents"><i></i><i></i><i></i></div>
+        </div>
+        <h3>Make it yours.</h3>
+        <p>19 color schemes, 24 accents, glass tinted by your wallpaper and one-click looks you can share. Changes apply live.</p>
+      </article>
+
+      <article class="card span3 reveal">
+        <div class="illo illo-shapes" aria-hidden="true">
+          <div class="shape"><div class="s s-island"></div><span>Island</span></div>
+          <div class="shape"><div class="s s-notch"></div><span>Notch</span></div>
+          <div class="shape"><div class="s s-tab"></div><span>Tab</span></div>
+          <div class="shape"><div class="s s-pill"></div><span>Pill</span></div>
+        </div>
+        <h3>Any shape, any edge.</h3>
+        <p>Island, Notch, Tab or Pill — on the top, bottom, left or right of any screen. It can follow your pointer to another display.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── live icon ───────────────────────────── -->
+<section class="section live" id="live">
+  <div class="wrap live-grid">
+    <div class="live-copy reveal">
+      <span class="kicker">The live icon</span>
+      <h2>An icon that<br><span class="grad">looks back.</span></h2>
+      <p>Peek's eye looks around, follows your pointer and blinks — in your tray, inside the app and right here. Open the notch and it peeks up.</p>
+      <ul class="ticks">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5l10 -10"/></svg><span>Move your pointer near the icon</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5l10 -10"/></svg><span>It blinks on its own, now and then</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5l10 -10"/></svg><span>Open the notch and it looks up</span></li>
+      </ul>
+      <button type="button" class="btn btn-ghost" id="peekToggle" aria-pressed="false">Open the notch</button>
+    </div>
+
+    <div class="live-art reveal">
+      <div class="tile-big"><span class="mark mark-big" data-follow><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-big" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-big" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-big"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" rx="230" fill="#0B0E17"/><rect width="1024" height="1024" fill="url(#pg-big)" mask="url(#pm-big)"/><path class="pupil" fill="url(#pg-big)" clip-path="url(#pc-big)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span></div>
+      <div class="tray" aria-label="System tray, magnified">
+        <div class="tray-tip"><b>Peek</b><span id="trayTip">Created by Onyz Studio founder Sameer</span></div>
+        <div class="tray-bar">
+          <span class="tray-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.37128 8.1434C7.22915 2.28553 16.7266 2.28553 22.5845 8.1434C22.8774 8.43628 22.8774 8.91114 22.5845 9.20404L22.0542 9.73441C21.9135 9.87507 21.7228 9.9541 21.5238 9.9541C21.3249 9.95411 21.1341 9.87509 20.9935 9.73443C16.0143 4.75525 7.94146 4.75525 2.96227 9.73443C2.82162 9.87509 2.63084 9.95411 2.43193 9.9541C2.23301 9.9541 2.04224 9.87507 1.90159 9.73441L1.37126 9.20404C1.07839 8.91114 1.0784 8.43628 1.37128 8.1434ZM4.55326 11.3254C8.65377 7.22493 15.302 7.22493 19.4025 11.3254C19.6954 11.6183 19.6954 12.0932 19.4025 12.3861L18.8722 12.9164C18.7316 13.0571 18.5408 13.1361 18.3419 13.1361C18.143 13.1361 17.9522 13.0571 17.8115 12.9164C14.5897 9.6946 9.3661 9.6946 6.14427 12.9164C5.85139 13.2093 5.37652 13.2093 5.08362 12.9164L4.55327 12.3861C4.41262 12.2455 4.33359 12.0547 4.33359 11.8558C4.33359 11.6569 4.41261 11.4661 4.55326 11.3254ZM7.75733 14.5074C10.1005 12.1642 13.8995 12.1642 16.2426 14.5074C16.5355 14.8003 16.5355 15.2751 16.2426 15.568L15.7123 16.0983C15.5716 16.239 15.3809 16.318 15.182 16.318C14.983 16.318 14.7923 16.239 14.6516 16.0983C13.1872 14.6339 10.8128 14.6339 9.34832 16.0983C9.05543 16.3912 8.58055 16.3912 8.28766 16.0983L7.75733 15.568C7.46444 15.2751 7.46444 14.8003 7.75733 14.5074ZM10.9393 17.6893C11.5251 17.1036 12.4748 17.1036 13.0606 17.6893C13.3535 17.9822 13.3535 18.4571 13.0606 18.75L12.5303 19.2803C12.3896 19.421 12.1989 19.5 12 19.5C11.8011 19.5 11.6103 19.421 11.4696 19.2803L10.9393 18.75C10.6464 18.4571 10.6464 17.9822 10.9393 17.6893Z"/></svg></span>
+          <span class="tray-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 8a5 5 0 0 1 0 8 M17.7 5a9 9 0 0 1 0 14 M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg></span>
+          <span class="tray-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.75 6.75C2.09315 6.75 0.75 8.09315 0.75 9.75V15.75C0.75 17.4069 2.09315 18.75 3.75 18.75H18.75C20.4069 18.75 21.75 17.4069 21.75 15.75V15.7125C22.6058 15.5388 23.25 14.7821 23.25 13.875V11.625C23.25 10.7179 22.6058 9.96123 21.75 9.78751V9.75C21.75 8.09315 20.4069 6.75 18.75 6.75H3.75ZM18.75 8.25C19.5784 8.25 20.25 8.92157 20.25 9.75V15.75C20.25 16.5784 19.5784 17.25 18.75 17.25H3.75C2.92157 17.25 2.25 16.5784 2.25 15.75V9.75C2.25 8.92157 2.92157 8.25 3.75 8.25H18.75ZM4.5 9.75C4.08579 9.75 3.75 10.0858 3.75 10.5V15C3.75 15.4142 4.08579 15.75 4.5 15.75H18C18.4142 15.75 18.75 15.4142 18.75 15V10.5C18.75 10.0858 18.4142 9.75 18 9.75H4.5Z"/></svg></span>
+          <span class="tray-ic peek" id="trayMark"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-tray" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-tray" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-tray"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-tray)" mask="url(#pm-tray)"/><path class="pupil" fill="url(#pg-tray)" clip-path="url(#pc-tray)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+        </div>
+        <span class="tray-label">System tray · magnified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── tools ───────────────────────────── -->
+<section class="section" id="tools">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Tools</span>
+      <h2>Everything in the notch.<br><span class="grad">Turn on what you use.</span></h2>
+      <p>Pick your tools on first launch, reorder them any time, and hide the rest.</p>
+    </div>
+
+    <div class="tools">
+      <div class="tool-group reveal">
+        <h3>Everyday</h3>
+        <div class="tool-grid">
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 6C3 4.34315 4.34315 3 6 3H8.25C9.90685 3 11.25 4.34315 11.25 6V8.25C11.25 9.90685 9.90685 11.25 8.25 11.25H6C4.34315 11.25 3 9.90685 3 8.25V6ZM12.75 6C12.75 4.34315 14.0931 3 15.75 3H18C19.6569 3 21 4.34315 21 6V8.25C21 9.90685 19.6569 11.25 18 11.25H15.75C14.0931 11.25 12.75 9.90685 12.75 8.25V6ZM3 15.75C3 14.0931 4.34315 12.75 6 12.75H8.25C9.90685 12.75 11.25 14.0931 11.25 15.75V18C11.25 19.6569 9.90685 21 8.25 21H6C4.34315 21 3 19.6569 3 18V15.75ZM12.75 15.75C12.75 14.0931 14.0931 12.75 15.75 12.75H18C19.6569 12.75 21 14.0931 21 15.75V18C21 19.6569 19.6569 21 18 21H15.75C14.0931 21 12.75 19.6569 12.75 18V15.75Z"/></svg></span><b>Home</b><p>A glance at your day: greeting, music, today's events and reminders.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19.9516 1.65124C20.1395 1.79297 20.25 2.01466 20.25 2.25001V5.98344C20.2503 5.99476 20.2503 6.00606 20.25 6.01732V16.3028C20.25 17.6423 19.3621 18.8194 18.0742 19.1874L16.7542 19.5645C15.1234 20.0305 13.5 18.806 13.5 17.1099C13.5 15.9701 14.2556 14.9684 15.3515 14.6553L17.6621 13.9951C18.306 13.8111 18.75 13.2225 18.75 12.5528V6.9943L9.75 9.56573V19.3028C9.75 20.6423 8.86207 21.8194 7.57416 22.1874L6.25418 22.5645C4.62337 23.0305 3 21.806 3 20.1099C3 18.9701 3.75559 17.9684 4.85153 17.6553L7.16208 16.9951C7.80603 16.8111 8.25 16.2225 8.25 15.5528V9.01659C8.24974 9.00526 8.24974 8.99395 8.25 8.98268V5.25001C8.25 4.91515 8.47198 4.62086 8.79396 4.52886L19.294 1.52886C19.5202 1.46421 19.7638 1.50952 19.9516 1.65124Z"/></svg></span><b>Now Playing</b><p>Art, controls, seek bar and synced lyrics for any app using Windows media controls.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.75 12.75C12.75 13.1642 12.4142 13.5 12 13.5C11.5858 13.5 11.25 13.1642 11.25 12.75C11.25 12.3358 11.5858 12 12 12C12.4142 12 12.75 12.3358 12.75 12.75Z M7.5 15.75C7.91421 15.75 8.25 15.4142 8.25 15C8.25 14.5858 7.91421 14.25 7.5 14.25C7.08579 14.25 6.75 14.5858 6.75 15C6.75 15.4142 7.08579 15.75 7.5 15.75Z M8.25 17.25C8.25 17.6642 7.91421 18 7.5 18C7.08579 18 6.75 17.6642 6.75 17.25C6.75 16.8358 7.08579 16.5 7.5 16.5C7.91421 16.5 8.25 16.8358 8.25 17.25Z M9.75 15.75C10.1642 15.75 10.5 15.4142 10.5 15C10.5 14.5858 10.1642 14.25 9.75 14.25C9.33579 14.25 9 14.5858 9 15C9 15.4142 9.33579 15.75 9.75 15.75Z M10.5 17.25C10.5 17.6642 10.1642 18 9.75 18C9.33579 18 9 17.6642 9 17.25C9 16.8358 9.33579 16.5 9.75 16.5C10.1642 16.5 10.5 16.8358 10.5 17.25Z M12 15.75C12.4142 15.75 12.75 15.4142 12.75 15C12.75 14.5858 12.4142 14.25 12 14.25C11.5858 14.25 11.25 14.5858 11.25 15C11.25 15.4142 11.5858 15.75 12 15.75Z M12.75 17.25C12.75 17.6642 12.4142 18 12 18C11.5858 18 11.25 17.6642 11.25 17.25C11.25 16.8358 11.5858 16.5 12 16.5C12.4142 16.5 12.75 16.8358 12.75 17.25Z M14.25 15.75C14.6642 15.75 15 15.4142 15 15C15 14.5858 14.6642 14.25 14.25 14.25C13.8358 14.25 13.5 14.5858 13.5 15C13.5 15.4142 13.8358 15.75 14.25 15.75Z M15 17.25C15 17.6642 14.6642 18 14.25 18C13.8358 18 13.5 17.6642 13.5 17.25C13.5 16.8358 13.8358 16.5 14.25 16.5C14.6642 16.5 15 16.8358 15 17.25Z M16.5 15.75C16.9142 15.75 17.25 15.4142 17.25 15C17.25 14.5858 16.9142 14.25 16.5 14.25C16.0858 14.25 15.75 14.5858 15.75 15C15.75 15.4142 16.0858 15.75 16.5 15.75Z M15 12.75C15 13.1642 14.6642 13.5 14.25 13.5C13.8358 13.5 13.5 13.1642 13.5 12.75C13.5 12.3358 13.8358 12 14.25 12C14.6642 12 15 12.3358 15 12.75Z M16.5 13.5C16.9142 13.5 17.25 13.1642 17.25 12.75C17.25 12.3358 16.9142 12 16.5 12C16.0858 12 15.75 12.3358 15.75 12.75C15.75 13.1642 16.0858 13.5 16.5 13.5Z M6.75 2.25C7.16421 2.25 7.5 2.58579 7.5 3V4.5H16.5V3C16.5 2.58579 16.8358 2.25 17.25 2.25C17.6642 2.25 18 2.58579 18 3V4.5H18.75C20.4069 4.5 21.75 5.84315 21.75 7.5V18.75C21.75 20.4069 20.4069 21.75 18.75 21.75H5.25C3.59315 21.75 2.25 20.4069 2.25 18.75V7.5C2.25 5.84315 3.59315 4.5 5.25 4.5H6V3C6 2.58579 6.33579 2.25 6.75 2.25ZM20.25 11.25C20.25 10.4216 19.5784 9.75 18.75 9.75H5.25C4.42157 9.75 3.75 10.4216 3.75 11.25V18.75C3.75 19.5784 4.42157 20.25 5.25 20.25H18.75C19.5784 20.25 20.25 19.5784 20.25 18.75V11.25Z"/></svg></span><b>Calendar</b><p>Month view with your events and reminders, plus Google, Outlook or iCloud calendars you subscribe to.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2.625 6.75C2.625 6.12868 3.12868 5.625 3.75 5.625C4.37132 5.625 4.875 6.12868 4.875 6.75C4.875 7.37132 4.37132 7.875 3.75 7.875C3.12868 7.875 2.625 7.37132 2.625 6.75ZM7.5 6.75C7.5 6.33579 7.83579 6 8.25 6H20.25C20.6642 6 21 6.33579 21 6.75C21 7.16421 20.6642 7.5 20.25 7.5H8.25C7.83579 7.5 7.5 7.16421 7.5 6.75ZM2.625 12C2.625 11.3787 3.12868 10.875 3.75 10.875C4.37132 10.875 4.875 11.3787 4.875 12C4.875 12.6213 4.37132 13.125 3.75 13.125C3.12868 13.125 2.625 12.6213 2.625 12ZM7.5 12C7.5 11.5858 7.83579 11.25 8.25 11.25H20.25C20.6642 11.25 21 11.5858 21 12C21 12.4142 20.6642 12.75 20.25 12.75H8.25C7.83579 12.75 7.5 12.4142 7.5 12ZM2.625 17.25C2.625 16.6287 3.12868 16.125 3.75 16.125C4.37132 16.125 4.875 16.6287 4.875 17.25C4.875 17.8713 4.37132 18.375 3.75 18.375C3.12868 18.375 2.625 17.8713 2.625 17.25ZM7.5 17.25C7.5 16.8358 7.83579 16.5 8.25 16.5H20.25C20.6642 16.5 21 16.8358 21 17.25C21 17.6642 20.6642 18 20.25 18H8.25C7.83579 18 7.5 17.6642 7.5 17.25Z"/></svg></span><b>To-Dos</b><p>A quick list with stars and completion.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H156.69A15.86,15.86,0,0,0,168,219.31L219.31,168A15.86,15.86,0,0,0,224,156.69V48A16,16,0,0,0,208,32ZM160,204.69V160h44.69Z"/></svg></span><b>Quick Note</b><p>An auto-saving scratchpad.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-5 2.66a1 1 0 0 0 -.993 .883l-.007 .117v5l.009 .131a1 1 0 0 0 .197 .477l.087 .1l3 3l.094 .082a1 1 0 0 0 1.226 0l.094 -.083l.083 -.094a1 1 0 0 0 0 -1.226l-.083 -.094l-2.707 -2.708v-4.585l-.007 -.117a1 1 0 0 0 -.993 -.883z"/></svg></span><b>Timers</b><p>Pomodoro, countdown and stopwatch, with the countdown visible in the closed notch.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.5 9.75C4.5 6.43629 7.18629 3.75 10.5 3.75C13.028 3.75 15.1893 5.31282 16.0733 7.52408C16.2135 7.50816 16.3559 7.5 16.5 7.5C18.5711 7.5 20.25 9.17893 20.25 11.25C20.25 11.4459 20.2349 11.6386 20.2058 11.827C21.5744 12.5981 22.5 14.0653 22.5 15.75C22.5 18.2353 20.4853 20.25 18 20.25H6.75C3.85051 20.25 1.5 17.8995 1.5 15C1.5 12.8968 2.73627 11.084 4.52024 10.2459C4.50683 10.0822 4.5 9.91686 4.5 9.75Z"/></svg></span><b>Weather</b><p>Current conditions, humidity, wind, daylight and a 7-day forecast. No API key.</p></div>
+        </div>
+      </div>
+
+      <div class="tool-group reveal">
+        <h3>Files and text</h3>
+        <div class="tool-grid">
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14 M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14 M5 8h4 M9 16h4 M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041 M14 9l4 -1 M16 16l3.923 -.98"/></svg></span><b>Shelf</b><p>Drop files or text on the notch to park them, then drag them back out, open, reveal or copy.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z M11 4h2 M12 17v.01"/></svg></span><b>Phone</b><p>Send files, folders and text both ways with any phone on the same Wi-Fi. Scan a QR code — no app to install.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.50183 6H11.2477L11.25 6H14.6299C16.4915 6.00268 17.9999 7.51269 17.9999 9.375V18.75C19.6567 18.75 20.9999 17.4068 20.9999 15.75V6.10821C20.9999 4.60282 19.8751 3.2966 18.3358 3.16884C18.1121 3.15027 17.8879 3.13321 17.6632 3.11767C17.1633 2.15647 16.1583 1.5 15 1.5H13.5C12.3417 1.5 11.3367 2.15647 10.8368 3.11765C10.6121 3.13319 10.3878 3.15026 10.1639 3.16884C8.66165 3.29353 7.55421 4.54069 7.50183 6ZM13.5 3C12.6716 3 12 3.67157 12 4.5H16.5C16.5 3.67157 15.8284 3 15 3H13.5Z M3 9.375C3 8.33947 3.83947 7.5 4.875 7.5H14.625C15.6605 7.5 16.5 8.33947 16.5 9.375V20.625C16.5 21.6605 15.6605 22.5 14.625 22.5H4.875C3.83947 22.5 3 21.6605 3 20.625V9.375ZM6 12C6 11.5858 6.33579 11.25 6.75 11.25H6.7575C7.17171 11.25 7.5075 11.5858 7.5075 12V12.0075C7.5075 12.4217 7.17171 12.7575 6.7575 12.7575H6.75C6.33579 12.7575 6 12.4217 6 12.0075V12ZM8.25 12C8.25 11.5858 8.58579 11.25 9 11.25H12.75C13.1642 11.25 13.5 11.5858 13.5 12C13.5 12.4142 13.1642 12.75 12.75 12.75H9C8.58579 12.75 8.25 12.4142 8.25 12ZM6 15C6 14.5858 6.33579 14.25 6.75 14.25H6.7575C7.17171 14.25 7.5075 14.5858 7.5075 15V15.0075C7.5075 15.4217 7.17171 15.7575 6.7575 15.7575H6.75C6.33579 15.7575 6 15.4217 6 15.0075V15ZM8.25 15C8.25 14.5858 8.58579 14.25 9 14.25H12.75C13.1642 14.25 13.5 14.5858 13.5 15C13.5 15.4142 13.1642 15.75 12.75 15.75H9C8.58579 15.75 8.25 15.4142 8.25 15ZM6 18C6 17.5858 6.33579 17.25 6.75 17.25H6.7575C7.17171 17.25 7.5075 17.5858 7.5075 18V18.0075C7.5075 18.4217 7.17171 18.7575 6.7575 18.7575H6.75C6.33579 18.7575 6 18.4217 6 18.0075V18ZM8.25 18C8.25 17.5858 8.58579 17.25 9 17.25H12.75C13.1642 17.25 13.5 17.5858 13.5 18C13.5 18.4142 13.1642 18.75 12.75 18.75H9C8.58579 18.75 8.25 18.4142 8.25 18Z"/></svg></span><b>Clipboard</b><p>Searchable history of text, links, images and files. Skips clips password managers mark as private.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M232,64V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V64A16,16,0,0,0,40,80v96H32a8,8,0,0,0,0,16h88v17.38a24,24,0,1,0,16,0V192h88a8,8,0,0,0,0-16h-8V80A16,16,0,0,0,232,64ZM128,240a8,8,0,1,1,8-8A8,8,0,0,1,128,240ZM40,48H216V64H40Z"/></svg></span><b>Teleprompter</b><p>Scrolling script for calls and recordings, with one-tap hide from screen sharing.</p></div>
+        </div>
+      </div>
+
+      <div class="tool-group reveal">
+        <h3>AI</h3>
+        <div class="tool-grid">
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 4.5C9.33486 4.5 9.62915 4.72198 9.72114 5.04396L10.5343 7.89015C10.8903 9.13593 11.8641 10.1097 13.1099 10.4657L15.956 11.2789C16.278 11.3709 16.5 11.6651 16.5 12C16.5 12.3349 16.278 12.6291 15.956 12.7211L13.1098 13.5343C11.8641 13.8903 10.8903 14.8641 10.5343 16.1099L9.72114 18.956C9.62915 19.278 9.33486 19.5 9 19.5C8.66514 19.5 8.37085 19.278 8.27886 18.956L7.46566 16.1099C7.10972 14.8641 6.13593 13.8903 4.89015 13.5343L2.04396 12.7211C1.72198 12.6291 1.5 12.3349 1.5 12C1.5 11.6651 1.72198 11.3709 2.04396 11.2789L4.89015 10.4657C6.13593 10.1097 7.10972 9.13593 7.46566 7.89015L8.27886 5.04396C8.37085 4.72198 8.66514 4.5 9 4.5Z M18 1.5C18.3442 1.5 18.6441 1.73422 18.7276 2.0681L18.9865 3.10356C19.2216 4.04406 19.9559 4.7784 20.8964 5.01353L21.9319 5.27239C22.2658 5.35586 22.5 5.65585 22.5 6C22.5 6.34415 22.2658 6.64414 21.9319 6.72761L20.8964 6.98647C19.9559 7.2216 19.2216 7.95594 18.9865 8.89644L18.7276 9.9319C18.6441 10.2658 18.3442 10.5 18 10.5C17.6558 10.5 17.3559 10.2658 17.2724 9.9319L17.0135 8.89644C16.7784 7.95594 16.0441 7.2216 15.1036 6.98647L14.0681 6.72761C13.7342 6.64414 13.5 6.34415 13.5 6C13.5 5.65585 13.7342 5.35586 14.0681 5.27239L15.1036 5.01353C16.0441 4.7784 16.7784 4.04406 17.0135 3.10356L17.2724 2.0681C17.3559 1.73422 17.6558 1.5 18 1.5Z M16.5 15C16.8228 15 17.1094 15.2066 17.2115 15.5128L17.6058 16.6956C17.7551 17.1435 18.1065 17.4949 18.5544 17.6442L19.7372 18.0385C20.0434 18.1406 20.25 18.4272 20.25 18.75C20.25 19.0728 20.0434 19.3594 19.7372 19.4615L18.5544 19.8558C18.1065 20.0051 17.7551 20.3565 17.6058 20.8044L17.2115 21.9872C17.1094 22.2934 16.8228 22.5 16.5 22.5C16.1772 22.5 15.8906 22.2934 15.7885 21.9872L15.3942 20.8044C15.2449 20.3565 14.8935 20.0051 14.4456 19.8558L13.2628 19.4615C12.9566 19.3594 12.75 19.0728 12.75 18.75C12.75 18.4272 12.9566 18.1406 13.2628 18.0385L14.4456 17.6442C14.8935 17.4949 15.2449 17.1435 15.3942 16.6956L15.7885 15.5128C15.8906 15.2066 16.1772 15 16.5 15Z"/></svg></span><b>Ask AI</b><p>Chat with Claude, ChatGPT, Gemini or DeepSeek using your own API key. Drop images, or explain selected text.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M18.375 2.25C17.3395 2.25 16.5 3.08947 16.5 4.125V19.875C16.5 20.9105 17.3395 21.75 18.375 21.75H19.125C20.1605 21.75 21 20.9105 21 19.875V4.125C21 3.08947 20.1605 2.25 19.125 2.25H18.375Z M9.75 8.625C9.75 7.58947 10.5895 6.75 11.625 6.75H12.375C13.4105 6.75 14.25 7.58947 14.25 8.625V19.875C14.25 20.9105 13.4105 21.75 12.375 21.75H11.625C10.5895 21.75 9.75 20.9105 9.75 19.875V8.625Z M3 13.125C3 12.0895 3.83947 11.25 4.875 11.25H5.625C6.66053 11.25 7.5 12.0895 7.5 13.125V19.875C7.5 20.9105 6.66053 21.75 5.625 21.75H4.875C3.83947 21.75 3 20.9105 3 19.875V13.125Z"/></svg></span><b>AI Usage</b><p>Limits and usage for Claude Code, Codex, Cursor, OpenCode, Antigravity and more, with an alert before you run out.</p></div>
+        </div>
+      </div>
+
+      <div class="tool-group reveal">
+        <h3>Your PC</h3>
+        <div class="tool-grid">
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-23.19-18h46.38A24,24,0,0,1,128,216Z"/></svg></span><b>Notifications</b><p>Your Windows notifications, mirrored on the notch, with an unread count.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M18.75 12.75L20.25 12.75C20.6642 12.75 21 12.4142 21 12C21 11.5858 20.6642 11.25 20.25 11.25L18.75 11.25C18.3358 11.25 18 11.5858 18 12C18 12.4142 18.3358 12.75 18.75 12.75Z M12 6C12 5.58579 12.3358 5.25 12.75 5.25L20.25 5.25002C20.6642 5.25002 21 5.5858 21 6.00002C21 6.41423 20.6642 6.75002 20.25 6.75002L12.75 6.75C12.3358 6.75 12 6.41421 12 6Z M12 18C12 17.5858 12.3358 17.25 12.75 17.25L20.25 17.25C20.6642 17.25 21 17.5858 21 18C21 18.4142 20.6642 18.75 20.25 18.75L12.75 18.75C12.3358 18.75 12 18.4142 12 18Z M3.75001 6.75001L5.25001 6.75C5.66422 6.75 6 6.41421 6 5.99999C6 5.58578 5.66421 5.25 5.24999 5.25L3.74999 5.25001C3.33578 5.25002 3 5.58581 3 6.00002C3 6.41424 3.33579 6.75002 3.75001 6.75001Z M5.25001 18.75L3.75001 18.75C3.33579 18.75 3 18.4142 3 18C3 17.5858 3.33578 17.25 3.74999 17.25L5.24999 17.25C5.66421 17.25 6 17.5858 6 18C6 18.4142 5.66422 18.75 5.25001 18.75Z M3 12C3 11.5858 3.33579 11.25 3.75 11.25H11.25C11.6642 11.25 12 11.5858 12 12C12 12.4142 11.6642 12.75 11.25 12.75H3.75C3.33579 12.75 3 12.4142 3 12Z M9 3.75C7.75736 3.75 6.75 4.75736 6.75 6C6.75 7.24264 7.75736 8.25 9 8.25C10.2426 8.25 11.25 7.24264 11.25 6C11.25 4.75736 10.2426 3.75 9 3.75Z M12.75 12C12.75 10.7574 13.7574 9.75 15 9.75C16.2426 9.75 17.25 10.7574 17.25 12C17.25 13.2426 16.2426 14.25 15 14.25C13.7574 14.25 12.75 13.2426 12.75 12Z M9 15.75C7.75736 15.75 6.75 16.7574 6.75 18C6.75 19.2426 7.75736 20.25 9 20.25C10.2426 20.25 11.25 19.2426 11.25 18C11.25 16.7574 10.2426 15.75 9 15.75Z"/></svg></span><b>Controls</b><p>Quick toggles and per-app volume, Control Center style.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16.5 7.5H7.5V16.5H16.5V7.5Z M8.25 2.25C8.66421 2.25 9 2.58579 9 3V3.75H11.25V3C11.25 2.58579 11.5858 2.25 12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V3.75H15V3C15 2.58579 15.3358 2.25 15.75 2.25C16.1642 2.25 16.5 2.58579 16.5 3V3.75H17.25C18.9069 3.75 20.25 5.09315 20.25 6.75V7.5H21C21.4142 7.5 21.75 7.83579 21.75 8.25C21.75 8.66421 21.4142 9 21 9H20.25V11.25H21C21.4142 11.25 21.75 11.5858 21.75 12C21.75 12.4142 21.4142 12.75 21 12.75H20.25V15H21C21.4142 15 21.75 15.3358 21.75 15.75C21.75 16.1642 21.4142 16.5 21 16.5H20.25V17.25C20.25 18.9069 18.9069 20.25 17.25 20.25H16.5V21C16.5 21.4142 16.1642 21.75 15.75 21.75C15.3358 21.75 15 21.4142 15 21V20.25H12.75V21C12.75 21.4142 12.4142 21.75 12 21.75C11.5858 21.75 11.25 21.4142 11.25 21V20.25H9V21C9 21.4142 8.66421 21.75 8.25 21.75C7.83579 21.75 7.5 21.4142 7.5 21V20.25H6.75C5.09315 20.25 3.75 18.9069 3.75 17.25V16.5H3C2.58579 16.5 2.25 16.1642 2.25 15.75C2.25 15.3358 2.58579 15 3 15H3.75V12.75H3C2.58579 12.75 2.25 12.4142 2.25 12C2.25 11.5858 2.58579 11.25 3 11.25H3.75V9H3C2.58579 9 2.25 8.66421 2.25 8.25C2.25 7.83579 2.58579 7.5 3 7.5H3.75V6.75C3.75 5.09315 5.09315 3.75 6.75 3.75H7.5V3C7.5 2.58579 7.83579 2.25 8.25 2.25ZM6 6.75C6 6.33579 6.33579 6 6.75 6H17.25C17.6642 6 18 6.33579 18 6.75V17.25C18 17.6642 17.6642 18 17.25 18H6.75C6.33579 18 6 17.6642 6 17.25V6.75Z"/></svg></span><b>System</b><p>CPU, memory, disk, network and battery with live charts, and the apps using the most.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.5 7h11 M6.5 17h11 M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z"/></svg></span><b>Screen Time</b><p>Time per app, daily goals and an end-of-day summary.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16.5 6C16.5 4.34315 15.1569 3 13.5 3H6C4.34315 3 3 4.34315 3 6V13.5C3 15.1569 4.34315 16.5 6 16.5V10.5C6 8.01472 8.01472 6 10.5 6H16.5Z M18 7.5C19.6569 7.5 21 8.84315 21 10.5V18C21 19.6569 19.6569 21 18 21H10.5C8.84315 21 7.5 19.6569 7.5 18V10.5C7.5 8.84315 8.84315 7.5 10.5 7.5H18Z"/></svg></span><b>Shortcuts</b><p>One-click tiles for apps, folders, links and Windows settings pages.</p></div>
+        </div>
+      </div>
+
+      <div class="tool-group reveal">
+        <h3>Extras</h3>
+        <div class="tool-grid">
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z M3 10l18 0 M7 15l.01 0 M11 15l2 0"/></svg></span><b>Subscriptions</b><p>Track renewals and get alerted before you're charged.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 16l6 -7l5 5l5 -6 M14 14a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M9 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M3 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M19 8a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg></span><b>Stocks</b><p>A watchlist with intraday sparklines.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M15.9697 2.46967C16.2626 2.17678 16.7374 2.17678 17.0303 2.46967L21.5303 6.96967C21.671 7.11032 21.75 7.30109 21.75 7.5C21.75 7.69891 21.671 7.88968 21.5303 8.03033L17.0303 12.5303C16.7374 12.8232 16.2626 12.8232 15.9697 12.5303C15.6768 12.2374 15.6768 11.7626 15.9697 11.4697L19.1893 8.25L7.5 8.25C7.08579 8.25 6.75 7.91421 6.75 7.5C6.75 7.08579 7.08579 6.75 7.5 6.75L19.1893 6.75L15.9697 3.53033C15.6768 3.23744 15.6768 2.76256 15.9697 2.46967ZM8.03033 11.4697C8.32322 11.7626 8.32322 12.2374 8.03033 12.5303L4.81066 15.75H16.5C16.9142 15.75 17.25 16.0858 17.25 16.5C17.25 16.9142 16.9142 17.25 16.5 17.25H4.81066L8.03033 20.4697C8.32322 20.7626 8.32322 21.2374 8.03033 21.5303C7.73744 21.8232 7.26256 21.8232 6.96967 21.5303L2.46967 17.0303C2.17678 16.7374 2.17678 16.2626 2.46967 15.9697L6.96967 11.4697C7.26256 11.1768 7.73744 11.1768 8.03033 11.4697Z"/></svg></span><b>Converter</b><p>Units and live currency rates.</p></div>
+          <div class="tool"><span class="t-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M9 10l.01 0 M15 10l.01 0 M9.5 15a3.5 3.5 0 0 0 5 0"/></svg></span><b>Emoji</b><p>Full emoji picker with search and recents. Click to copy.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── download ───────────────────────────── -->
+<section class="section" id="download">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-main">
+        <span class="mark mark-dl"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-dl" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-dl" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-dl"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" rx="230" fill="#0B0E17"/><rect width="1024" height="1024" fill="url(#pg-dl)" mask="url(#pm-dl)"/><path class="pupil" fill="url(#pg-dl)" clip-path="url(#pc-dl)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+        <div>
+          <span class="kicker">Download</span>
+          <h2>Peek for Windows</h2>
+          <p class="dl-meta" data-relmeta>Version 1.0 · Windows 10 (2004+) or 11 · 64-bit</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-lg" data-dl="msi" data-pending="Releases on GitHub" href="https://github.com/MeerTech0/peek/releases/latest/download/Peek-Setup.msi">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.25C12.4142 2.25 12.75 2.58579 12.75 3L12.75 19.1893L18.9697 12.9697C19.2626 12.6768 19.7374 12.6768 20.0303 12.9697C20.3232 13.2626 20.3232 13.7374 20.0303 14.0303L12.5303 21.5303C12.2374 21.8232 11.7626 21.8232 11.4697 21.5303L3.96967 14.0303C3.67678 13.7374 3.67678 13.2626 3.96967 12.9697C4.26256 12.6768 4.73744 12.6768 5.03033 12.9697L11.25 19.1893L11.25 3C11.25 2.58579 11.5858 2.25 12 2.25Z"/></svg><span>Download installer</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" data-dl="exe" href="https://github.com/MeerTech0/peek/releases/latest/download/Peek-Portable.exe">
+              <span>Portable .exe</span>
+            </a>
+          </div>
+          <p class="dl-links">
+            <a data-sums href="https://github.com/MeerTech0/peek/releases/latest/download/SHA256SUMS.txt">Verify checksum (SHA256SUMS.txt)</a>
+            <a href="https://github.com/MeerTech0/peek/releases">All releases</a>
+            <a href="https://github.com/MeerTech0/peek">Source on GitHub</a>
+          </p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b>Download</b><span>Grab <code>Peek-Setup.msi</code> — the installer for your user account.</span></li>
+        <li><b>Double-click it</b><span>It installs in seconds with no admin prompt, starts Peek and opens it at login. Turn that off in Settings → General.</span></li>
+        <li><b>Peek</b><span>Hover the notch at the top of your screen, click it, or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>.</span></li>
+      </ol>
+      <p class="note pending" data-pending-note hidden><b>Almost there:</b> the first Windows installer is being prepared. Watch the repository on GitHub and you will know the moment it lands.</p>
+      <p class="note"><b>Good to know:</b> this build isn't code-signed yet, so Windows may show “Windows protected your PC”. Choose <b>More info → Run anyway</b>, or compare the file with <code>SHA256SUMS.txt</code> first. Prefer no install at all? The portable <code>.exe</code> runs from anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── faq ───────────────────────────── -->
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Questions, <span class="grad">answered.</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>What is Peek?</summary>
+        <p>Peek is a dynamic island for Windows: a small notch at the top of your screen that springs open into music, AI, files, timers, calendar, notifications and more. It was created by Onyz Studio founder Sameer.</p>
+      </details>
+      <details>
+        <summary>Is Peek free?</summary>
+        <p>Yes. Download it and every tool works right away — no account, no sign-in, no ads.</p>
+      </details>
+      <details>
+        <summary>Does it send my data anywhere?</summary>
+        <p>No. Settings, notes, history and keys stay on your PC under <code>%LOCALAPPDATA%\Peek</code>. The network is used only by the features you turn on — weather, stocks, lyrics, currency rates, your chosen AI provider and calendars you subscribe to. Phone transfer stays on your local Wi-Fi.</p>
+      </details>
+      <details>
+        <summary>Which Windows versions does it support?</summary>
+        <p>Windows 10 version 2004 or later, and Windows 11, on 64-bit PCs. It works with multiple monitors and can follow your pointer to another display.</p>
+      </details>
+      <details>
+        <summary>How do I install or uninstall it?</summary>
+        <p>Run <code>Peek-Setup.msi</code>: it installs for your user only (no admin prompt), starts Peek and opens it at login. To remove it, go to Settings → Apps → Peek → Uninstall. The portable <code>.exe</code> needs no install — just delete it.</p>
+      </details>
+      <details>
+        <summary>Why does Windows warn about the installer?</summary>
+        <p>The build isn't code-signed yet, so SmartScreen shows “Windows protected your PC”. Choose <b>More info → Run anyway</b>. You can also verify the download against the <code>SHA256SUMS.txt</code> file published with every release.</p>
+      </details>
+      <details>
+        <summary>Can I hide it in full screen or for certain apps?</summary>
+        <p>Yes. Peek fades for full-screen apps and for the apps you choose, can be left out of screenshots and screen sharing, and can hide completely until your pointer touches the screen edge.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <span class="mark mark-foot"><svg class="mark-svg" viewBox="0 0 1024 1024" role="img" aria-label="Peek"><defs><linearGradient id="pg-foot" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="892" y2="0"><stop offset="0" stop-color="#FD0388"/><stop offset="1" stop-color="#FC6F18"/></linearGradient><mask id="pm-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#000"/><path fill="#fff" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/><path class="eye" fill="#000" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></mask><clipPath id="pc-foot"><path class="eye-clip" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/></clipPath></defs><rect width="1024" height="1024" fill="url(#pg-foot)" mask="url(#pm-foot)"/><path class="pupil" fill="url(#pg-foot)" clip-path="url(#pc-foot)" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/></svg></span>
+      <div><b>Peek</b><span>Created by Onyz Studio founder Sameer</span></div>
+    </div>
+    <nav class="foot-links" aria-label="Links">
+      <a href="https://github.com/MeerTech0/peek">GitHub</a>
+      <a href="https://github.com/MeerTech0/peek/releases">Releases</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/MeerTech0/peek/issues">Report an issue</a>
+    </nav>
+    <p class="copy">© <span id="year">2026</span> Onyz Studio. Peek and the Peek logo are trademarks of Onyz Studio.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
