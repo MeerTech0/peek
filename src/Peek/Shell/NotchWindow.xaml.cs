@@ -7,6 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -103,6 +104,16 @@ public partial class NotchWindow : Window
     public NotchWindow()
     {
         InitializeComponent();
+        // The window icon is loaded here, not in the XAML: a damaged icon file would otherwise throw while the XAML
+        // is parsed (before anything is on screen) and the app would vanish without a word.
+        try
+        {
+            Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/Brand/Peek.ico"));
+        }
+        catch (Exception ex)
+        {
+            App.Log(ex);
+        }
         Instance = this;
         _activeTool = App.Settings.LastTool;
         ApplyNotchSize();

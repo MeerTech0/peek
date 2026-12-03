@@ -55,27 +55,40 @@ public partial class App : Application
             if (args.ExceptionObject is Exception ex) Log(ex);
         };
 
-        // Before any UI measures text.
-        Resources["UiFont"] = BuildUiFont();
-        ThemeService.Apply();
-        SettingsService.ApplyFirstRunDefaults(); // weather city, units, a shorter tab bar (first launch only)
-        var window = new NotchWindow();
-        MainWindow = window;
-        window.Show();
-        _tray = new TrayService(window);
-        _ = StartupService.SyncAsync(); // open-at-login: on by default, kept in step with Windows
-        _ = PhoneTransferService.Instance.SyncAsync(); // LAN server, only when the user turned it on
-        UpdateService.Instance.Start(); // first look a couple of minutes in, then daily
-        CalendarFeedService.Instance.Start(); // subscribed calendars, every 30 minutes
+        try
+        {
+            // Before any UI measures text.
+            Resources["UiFont"] = BuildUiFont();
+            ThemeService.Apply();
+            SettingsService.ApplyFirstRunDefaults(); // weather city, units, a shorter tab bar (first launch only)
+            var window = new NotchWindow();
+            MainWindow = window;
+            window.Show();
+            _tray = new TrayService(window);
+            _ = StartupService.SyncAsync(); // open-at-login: on by default, kept in step with Windows
+            _ = PhoneTransferService.Instance.SyncAsync(); // LAN server, only when the user turned it on
+            UpdateService.Instance.Start(); // first look a couple of minutes in, then daily
+            CalendarFeedService.Instance.Start(); // subscribed calendars, every 30 minutes
 
-        _ = PeekApiService.Instance.SyncAsync(); // localhost alerts for scripts, only when turned on
-        ExternalCommands.RegisterLinks();
-        ExternalCommands.Listen();
+            _ = PeekApiService.Instance.SyncAsync(); // localhost alerts for scripts, only when turned on
+            ExternalCommands.RegisterLinks();
+            ExternalCommands.Listen();
 
-        // `Peek.exe --open weather` starts with the panel open on a tool; a peek:// link runs.
-        if (e.Args.Length > 0) ExternalCommands.Run(e.Args);
-        else if (SettingsService.FirstRun) window.OpenSettings("tabs"); // welcome: pick your tools
-        if (NotchWindow.ShotsDir is not null) window.RunShots(); // Store screenshots (dev only)
+            // `Peek.exe --open weather` starts with the panel open on a tool; a peek:// link runs.
+            if (e.Args.Length > 0) ExternalCommands.Run(e.Args);
+            else if (SettingsService.FirstRun) window.OpenSettings("tabs"); // welcome: pick your tools
+            if (NotchWindow.ShotsDir is not null) window.RunShots(); // Store screenshots (dev only)
+        }
+        catch (Exception ex)
+        {
+            // Something above could not start (a damaged asset, a service that failed). Say so and leave: without
+            // this the app would close with no window and no explanation.
+            Log(ex);
+            MessageBox.Show(
+                $"Peek could not start.\n\n{ex.GetType().Name}: {ex.Message}\n\nThe details are in {Storage.PathOf("error.log")}.",
+                "Peek", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown(1);
+        }
     }
 
     protected override void OnExit(ExitEventArgs e)

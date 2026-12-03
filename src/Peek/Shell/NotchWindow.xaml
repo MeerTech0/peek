@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="clr-namespace:Peek.Services"
         xmlns:hero="clr-namespace:Peek.Shell"
-        Title="Peek" Icon="pack://application:,,,/Assets/Brand/Peek.ico"
+        Title="Peek"
         WindowStyle="None" AllowsTransparency="True" Background="{x:Null}"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
         Width="860" Height="600" UseLayoutRounding="True"

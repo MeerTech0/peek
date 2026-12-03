@@ -22,6 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # A malformed Peek.ico made v1.0.0 exit at startup (WPF cannot load it, so the window's XAML never parsed).
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Check icons
+        run: python tools/check_icon.py src/Peek/Assets/Brand/Peek.ico website/assets/favicon.ico
+
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json

@@ -24,6 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # A malformed Peek.ico made v1.0.0 exit at startup; never ship one again.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+
+      - name: Check icons
+        run: python tools/check_icon.py src/Peek/Assets/Brand/Peek.ico website/assets/favicon.ico
+
       - name: Read version from tag
         id: version
         shell: pwsh
@@ -102,6 +110,7 @@ jobs:
             - `Peek-${{ steps.version.outputs.version }}-store.msix` is the Microsoft Store upload package (the Store signs it); it can't be installed by double-clicking.
             - `Peek-Setup.msi` and `Peek-Portable.exe` are the same two files under fixed names, so `releases/latest/download/Peek-Setup.msi` always points at the newest build (the website links to them).
             - Windows 10 (2004) or later, x64. Checksums in `SHA256SUMS.txt`.
+            - The installer shows only a progress bar, then starts Peek (look for the notch at the top of the screen and its tray icon). It is not code-signed yet: if Windows says "Windows protected your PC", choose **More info → Run anyway**.
 
             Created by Onyz Studio founder Sameer.
 
