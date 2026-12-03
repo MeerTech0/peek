@@ -1,0 +1,115 @@
+# Push a tag vX.Y.Z (matching <Version> in Peek.csproj) to publish a GitHub Release with:
+#   Peek-X.Y.Z-setup.msi        per-user installer (no admin), opens at login, auto-starts after install
+#   Peek-X.Y.Z-portable.exe     single self-contained exe, no install
+#   Peek-X.Y.Z-store.msix       package for Microsoft Store upload (store.yml picks it up)
+#   Peek-Setup.msi / Peek-Portable.exe   the same two files under stable names, for the website's direct links
+#   SHA256SUMS.txt
+# Tags with a suffix (v1.2.0-beta.1) become pre-releases. See docs/RELEASING.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      SIGNING_PFX_BASE64: ${{ secrets.SIGNING_PFX_BASE64 }}
+      PEEK_SIGN_PASSWORD: ${{ secrets.SIGNING_PFX_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') { throw "Tag '$tag' is not vX.Y.Z[-suffix]" }
+          $version = $Matches[1]
+          $csproj = Get-Content src/Peek/Peek.csproj -Raw
+          if ($csproj -notmatch "<Version>$([regex]::Escape($version))</Version>") {
+            throw "Tag $tag doesn't match <Version> in src/Peek/Peek.csproj. Bump the csproj first (tools/Bump-Version.ps1)."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          $prerelease = if ($tag.Contains('-')) { 'true' } else { 'false' }
+          "prerelease=$prerelease" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Install WiX
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          wix extension add -g WixToolset.Util.wixext/5.0.2
+
+      # Optional Authenticode signing of the exe and MSI (removes "unknown publisher" warnings).
+      # Add repo secrets SIGNING_PFX_BASE64 + SIGNING_PFX_PASSWORD to enable; skipped otherwise.
+      - name: Load signing certificate
+        if: ${{ env.SIGNING_PFX_BASE64 != '' }}
+        shell: pwsh
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP "signing.pfx"
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:SIGNING_PFX_BASE64))
+          "PEEK_SIGN_PFX=$pfx" >> $env:GITHUB_ENV
+
+      - name: Build packages
+        shell: pwsh
+        env:
+          # Product identity from Partner Center (repo variables); placeholders until the Store app exists.
+          STORE_IDENTITY_NAME: ${{ vars.STORE_IDENTITY_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.STORE_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          $v = "${{ steps.version.outputs.version }}"
+          New-Item -ItemType Directory dist -Force | Out-Null
+          ./packaging/Build-Exe.ps1 -Version $v
+          Copy-Item publish/exe/Peek.exe "dist/Peek-$v-portable.exe"
+          ./packaging/Build-Msi.ps1 -Version $v -OutFile "$PWD/dist/Peek-$v-setup.msi" -Exe publish/exe/Peek.exe # same signed exe
+          $msix = @{ Version = $v; OutFile = "$PWD/dist/Peek-$v-store.msix" }
+          if ($env:STORE_IDENTITY_NAME) {
+            $msix.IdentityName = $env:STORE_IDENTITY_NAME
+            $msix.Publisher = $env:STORE_PUBLISHER
+            $msix.PublisherDisplayName = $env:STORE_PUBLISHER_DISPLAY_NAME
+          } else {
+            Write-Warning "STORE_IDENTITY_NAME not set: the .msix carries placeholder identity and can't be uploaded to the Store yet."
+          }
+          ./packaging/Build-Msix.ps1 @msix
+          # Stable names for the website's direct download links (releases/latest/download/Peek-Setup.msi).
+          Copy-Item "dist/Peek-$v-setup.msi" "dist/Peek-Setup.msi"
+          Copy-Item "dist/Peek-$v-portable.exe" "dist/Peek-Portable.exe"
+          Push-Location dist
+          # LF line endings so `sha256sum -c` works on Linux/macOS too.
+          $sums = Get-ChildItem -File | ForEach-Object { "$((Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower())  $($_.Name)" }
+          [IO.File]::WriteAllText("$PWD/SHA256SUMS.txt", ($sums -join "`n") + "`n")
+          Pop-Location
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          generate_release_notes: true
+          body: |
+            ## Install
+            - **`Peek-${{ steps.version.outputs.version }}-setup.msi`** — recommended. Installs for your user only (no admin), starts Peek right away and opens it at login (turn off in Settings → General → Open at login). Silent: `msiexec /i Peek-${{ steps.version.outputs.version }}-setup.msi /qn LAUNCHAPP=0`.
+            - **`Peek-${{ steps.version.outputs.version }}-portable.exe`** — no install, run from anywhere.
+            - `Peek-${{ steps.version.outputs.version }}-store.msix` is the Microsoft Store upload package (the Store signs it); it can't be installed by double-clicking.
+            - `Peek-Setup.msi` and `Peek-Portable.exe` are the same two files under fixed names, so `releases/latest/download/Peek-Setup.msi` always points at the newest build (the website links to them).
+            - Windows 10 (2004) or later, x64. Checksums in `SHA256SUMS.txt`.
+
+            Created by Onyz Studio founder Sameer.
+
+  # Upload to the Microsoft Store (draft submission) once the Store app is configured; see docs/RELEASING.md.
+  store:
+    needs: release
+    if: ${{ vars.STORE_PRODUCT_ID != '' && !contains(github.ref_name, '-') }}
+    uses: ./.github/workflows/store.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit

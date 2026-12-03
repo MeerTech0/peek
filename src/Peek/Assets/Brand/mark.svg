@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  The Peek mark: the notch (a pill) with an eye in it.
+  1024-unit box. Three paths, each with an id, drawn as one even-odd shape:
+    pill  — the capsule
+    eye   — a hole in the capsule (drawn counter-clockwise, so it also cuts under the non-zero rule)
+    pupil — filled again inside the hole; the live icon moves this one and blinks the eye
+  The app (Shell/BrandMark.cs), the icon/Store-art scripts (tools/BrandMark.ps1) and the phone page all read this file.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Peek logo">
+<path id="pill" fill="#FFFFFF" d="M322 322 H702 A190 190 0 0 1 702 702 H322 A190 190 0 0 1 322 322 Z"/>
+<path id="eye" fill="#FFFFFF" d="M312 512 C384 648 640 648 712 512 C640 376 384 376 312 512 Z"/>
+<path id="pupil" fill="#FFFFFF" d="M512 452 A60 60 0 1 1 512 572 A60 60 0 1 1 512 452 Z"/>
+</svg>
